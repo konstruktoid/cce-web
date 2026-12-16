@@ -16,11 +16,16 @@ CCE_SHA256 = "ffa66954667f68611ade8038c1af8b089b8f249bb8a76efa31d0841a9b9cdd81"
 
 # Only complete entities, so that text such as "AT&T" is left alone.
 HTML_ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")
+# A closing tag means that the cell has an XML example, where entities are needed.
+XML_CLOSING_TAG = re.compile(r"</[a-zA-Z][\w:.-]*>")
 
 
 def decode_entities(value):
-    """Decode the HTML entities that NIST left in some cells, e.g. `&#39;`."""
-    if not isinstance(value, str):
+    """Decode the HTML entities that NIST left in some cells, e.g. `&#39;`.
+
+    Cells with XML examples are not changed, because decoding `&lt;` breaks them.
+    """
+    if not isinstance(value, str) or XML_CLOSING_TAG.search(value):
         return value
     return HTML_ENTITY.sub(lambda match: html.unescape(match.group()), value)
 
