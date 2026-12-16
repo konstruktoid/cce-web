@@ -48,7 +48,7 @@
       <td>kubelet - Disable cAdvisor Port</td>
       <td>disable</td>
       <td>via cadvisor-port</td>
-      <td>The cAdvisor port should be disabled as it does not require any authentication to connect to the port. To disable the cAdvisor port, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   cadvisor-port:   - &#39;0&#39;</td>
+      <td>The cAdvisor port should be disabled as it does not require any authentication to connect to the port. To disable the cAdvisor port, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   cadvisor-port:   - '0'</td>
       <td>Any form of authentication to ports anonymously should be disabled. An attacker could connect to the port and gain cluster information anonymously.</td>
       <td>high</td>
       <td>NaN</td>
@@ -62,7 +62,7 @@
       <td>kubelet - Allow Automatic Firewall Configuration</td>
       <td>enable</td>
       <td>via make-iptables-util-chains</td>
-      <td>The kubelet has the ability to automatically configure the firewall to allow the containers required ports and connections to networking resources and destinations parameters potentially creating a security incident. To allow the kubelet to modify the firewall, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   make-iptables-util-chains:   - &#39;true&#39;</td>
+      <td>The kubelet has the ability to automatically configure the firewall to allow the containers required ports and connections to networking resources and destinations parameters potentially creating a security incident. To allow the kubelet to modify the firewall, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   make-iptables-util-chains:   - 'true'</td>
       <td>The kubelet should automatically configure the firewall settings to allow access and networking traffic through. This ensures that when a pod or container is running that the correct ports are configured as well as removing the ports when a pod or container is no longer in existence.</td>
       <td>medium</td>
       <td>NaN</td>
@@ -104,7 +104,7 @@
       <td>kubelet - Do Not Disable Streaming Timeouts</td>
       <td>enable</td>
       <td>via streaming-connection-idle-timeout</td>
-      <td>Timouts for streaming connections should not be disabled as they help to prevent denial-of-service attacks. To configure streaming connection timeouts, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   streaming-connection-idle-timeout:   - &#39;&#39;</td>
+      <td>Timouts for streaming connections should not be disabled as they help to prevent denial-of-service attacks. To configure streaming connection timeouts, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   streaming-connection-idle-timeout:   - ''</td>
       <td>Ensuring connections have timeouts helps to protect against denial-of-service attacks as well as disconnect inactive connections. In addition, setting connections timeouts helps to prevent from running out of ephemeral ports.</td>
       <td>medium</td>
       <td>NaN</td>
@@ -147,7 +147,7 @@
       <td>clientCA</td>
       <td>via servingInfo</td>
       <td>By default, the kubelet is not configured with a CA certificate which can subject the kubelet to man-in-the-middle attacks.  To configure a client CA certificate, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: servingInfo:   clientCA: client-ca.crt</td>
-      <td>Not having a CA certificate for the kubelet will subject the kubelet to possible man-in-the-middle attacks especially on unsafe or untrusted networks. Certificate validation for the kubelet allows the API server to validate the kubelet&#39;s identity.</td>
+      <td>Not having a CA certificate for the kubelet will subject the kubelet to possible man-in-the-middle attacks especially on unsafe or untrusted networks. Certificate validation for the kubelet allows the API server to validate the kubelet's identity.</td>
       <td>medium</td>
       <td>NaN</td>
       <td>NaN</td>
@@ -160,7 +160,7 @@
       <td>kubelet - Disable the Read-Only Port</td>
       <td>disable</td>
       <td>via read-only-port</td>
-      <td>To disable the read-only port, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   read-only-port:   - &#39;0&#39;</td>
+      <td>To disable the read-only port, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   read-only-port:   - '0'</td>
       <td>OpenShift disables the read-only port (10255) on all nodes by setting the read-only port kubelet flag to 0. This ensures only authenticated connections are able to receive information about the OpenShift system.</td>
       <td>medium</td>
       <td>NaN</td>
@@ -188,7 +188,7 @@
       <td>kubelet - Do Not Limit Event Creation</td>
       <td>0</td>
       <td>via event-qps</td>
-      <td>All events should be captured and not restricted as this helps in reconstucting the chain-of-events.  To prevent log creation limiting, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   event-qps:   - &#39;0&#39;</td>
+      <td>All events should be captured and not restricted as this helps in reconstucting the chain-of-events.  To prevent log creation limiting, edit the kubelet configuration file /etc/origin/node/node-config.yaml on the kubelet node(s) and set the below parameter: kubeletArguments:   event-qps:   - '0'</td>
       <td>All events should be captured and not restricted as this helps in reconstucting the chain-of-events.</td>
       <td>medium</td>
       <td>NaN</td>
@@ -804,8 +804,8 @@
       <td>Ensure Controller bind-address argument is set</td>
       <td>verify</td>
       <td>via bind-address</td>
-      <td>To ensure the Controller Manager service is bound to secure loopback address, edit the Controller Manager pod specification file /etc/origin/master/master-config.yaml on the master node(s) and ensure the correct value for the bind-address parameter. For example: kubernetesMasterConfig:   controllerArguments:     bind-address:       - &#39;192.168.1.101&#39;</td>
-      <td>The Controller Manager API service (which runs on a port specified by the secure-port argument) is used for health and metrics information and is available without authentication or encryption. As such it should only be bound to a localhost interface, to minimize the cluster&#39;s attack surface.</td>
+      <td>To ensure the Controller Manager service is bound to secure loopback address, edit the Controller Manager pod specification file /etc/origin/master/master-config.yaml on the master node(s) and ensure the correct value for the bind-address parameter. For example: kubernetesMasterConfig:   controllerArguments:     bind-address:       - '192.168.1.101'</td>
+      <td>The Controller Manager API service (which runs on a port specified by the secure-port argument) is used for health and metrics information and is available without authentication or encryption. As such it should only be bound to a localhost interface, to minimize the cluster's attack surface.</td>
       <td>low</td>
       <td>NaN</td>
       <td>NaN</td>
