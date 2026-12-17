@@ -40,8 +40,8 @@ RHEL 9 and RHEL 10 in its rules.
 1. Set `CCE_FILE` in `cce_download_export.py` to the new file name.
 2. Download the file from NIST, and set `CCE_SHA256` to the output of `sha256sum`.
 3. Set `CCE_FILE` and `CCE_SHA256` at the top of this README to the same values.
-4. Run `python3 cce_download_export.py`, and review the changes before committing them.
-5. Update the coverage text here and in `cce_download_export.py` if the available lists changed.
+4. Update the coverage text here and in `cce_download_export.py` if the available lists changed.
+5. Run `python3 cce_download_export.py`, and review the changes before committing them.
 
 The checksum detects a file that changed after the checksum was set. It does not prove that the
 first download was genuine.

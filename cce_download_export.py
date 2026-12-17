@@ -81,7 +81,8 @@ excel_file = pd.ExcelFile(f"./cce_excel/{CCE_FILE}")
 for sheet_name in excel_file.sheet_names:
     # Read the sheet into a DataFrame
 
-    sheet = excel_file.parse(sheet_name).map(decode_entities)
+    source_sheet = excel_file.parse(sheet_name)
+    sheet = source_sheet.map(decode_entities)
 
     # Save the DataFrame as a CSV file
     csv_file = f"./cce_csv/{sheet_name}.csv"
@@ -91,11 +92,12 @@ for sheet_name in excel_file.sheet_names:
     json_file = f"./cce_json/{sheet_name}.json"
     sheet.to_json(json_file)
 
-    # Generate Markdown file
+    # Generate Markdown file. It keeps the entities, because Markdown renders them as text,
+    # but treats a decoded "<remote-server>" as an HTML tag and hides it.
     markdown_file = f"./cce_markdown/{sheet_name}.md"
     with open(markdown_file, "w") as file:
         file.write(f"# {sheet_name}\n\n")
-        file.write(sheet.to_markdown())
+        file.write(source_sheet.to_markdown())
 
     # Save the DataFrame as an HTML file
     html_sheet = sheet.replace("\n", " ", regex=True)
