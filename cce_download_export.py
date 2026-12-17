@@ -10,9 +10,9 @@ from pathlib import Path
 import pandas as pd
 
 CCE_URL = "https://csrc.nist.gov/CSRC/media/Projects/national-vulnerability-database/documents/CCE"
-CCE_FILE = "cce-COMBINED-5.20250915.xlsx"
+CCE_FILE = "cce-COMBINED-5.20251209.xlsx"
 # SHA-256 of CCE_FILE. Update it together with CCE_FILE.
-CCE_SHA256 = "ffa66954667f68611ade8038c1af8b089b8f249bb8a76efa31d0841a9b9cdd81"
+CCE_SHA256 = "a1c87ca938ff8a571237db8830f3908f07967b309fda721f1e7836f67acbdb8c"
 
 # Only complete entities, so that text such as "AT&T" is left alone.
 HTML_ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")

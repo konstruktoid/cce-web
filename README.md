@@ -11,15 +11,14 @@ Site available at [https://konstruktoid.github.io/cce-web/](https://konstruktoid
 
 ```py
 CCE_URL = "https://csrc.nist.gov/CSRC/media/Projects/national-vulnerability-database/documents/CCE"
-CCE_FILE = "cce-COMBINED-5.20250915.xlsx"
-CCE_SHA256 = "ffa66954667f68611ade8038c1af8b089b8f249bb8a76efa31d0841a9b9cdd81"
+CCE_FILE = "cce-COMBINED-5.20251209.xlsx"
+CCE_SHA256 = "a1c87ca938ff8a571237db8830f3908f07967b309fda721f1e7836f67acbdb8c"
 ```
 
 ## Coverage
 
 The lists are converted from one NIST file, `CCE_FILE` above. NIST publishes newer releases on
 [ncp.nist.gov/cce](https://ncp.nist.gov/cce), and this repository does not pick them up automatically.
-Release 5.20251209 is newer than the one used here.
 
 - The newest RHEL list is `rhel8`, which NIST last updated in October 2020.
 - There are no lists for RHEL 9, RHEL 10, Debian or Ubuntu.
