@@ -34,7 +34,7 @@ def escape_markdown(value):
     """Escape a cell so that it stays in its table column and its XML tags are shown as text."""
     if not isinstance(value, str):
         return value
-    return value.replace("\\", "\\\\").replace("|", "\\|").replace("<", "&lt;")
+    return value.replace("\\", "\\\\").replace("|", "\\|").replace("<", "&lt;").replace("`", "\\`").replace("*", "\\*")
 
 
 def verify_checksum(path, expected):
