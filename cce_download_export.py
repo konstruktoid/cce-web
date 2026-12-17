@@ -30,6 +30,13 @@ def decode_entities(value):
     return HTML_ENTITY.sub(lambda match: html.unescape(match.group()), value)
 
 
+def escape_markdown(value):
+    """Escape a cell so that it stays in its table column and its XML tags are shown as text."""
+    if not isinstance(value, str):
+        return value
+    return value.replace("\\", "\\\\").replace("|", "\\|").replace("<", "&lt;")
+
+
 def verify_checksum(path, expected):
     """Stop if the file at `path` does not have the expected SHA-256."""
     actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -97,7 +104,7 @@ for sheet_name in excel_file.sheet_names:
     markdown_file = f"./cce_markdown/{sheet_name}.md"
     with open(markdown_file, "w") as file:
         file.write(f"# {sheet_name}\n\n")
-        file.write(source_sheet.to_markdown())
+        file.write(source_sheet.map(escape_markdown).to_markdown())
 
     # Save the DataFrame as an HTML file
     html_sheet = sheet.replace("\n", " ", regex=True)
