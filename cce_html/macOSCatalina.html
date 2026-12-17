@@ -666,7 +666,7 @@
       <td>Disable FaceTime.app</td>
       <td>The macOS built-in FaceTime.app _MUST_ be disabled.   The FaceTime.app establishes a connection to Apple's iCloud service, even when security controls have been put in place to disable iCloud access.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Applications/FaceTime.app" && pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
+      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Applications/FaceTime.app" &amp;&amp; pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
       <td>{'string': 'true'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.applicationaccess.new) payload type:  [source,xml] ---- &lt;key&gt;familyControlsEnabled&lt;/key&gt; &lt;true/&gt; &lt;key&gt;pathBlackList&lt;/key&gt; &lt;array&gt;     &lt;string&gt;/Applications/FaceTime.app&lt;/string&gt; &lt;/array&gt; ----</td>
       <td>AC-20 CM-7 CM-7(1)</td>
@@ -711,7 +711,7 @@
       <td>Control Connections to Other Systems via a Deny-All and Allow-by-Exception Firewall Policy</td>
       <td>A deny-all and allow-by-exception firewall policy _MUST_ be employed for managing connections to other systems.   Organizations _MUST_ ensure the built-in packet filter firewall is configured correctly to employ the default deny rule.  Failure to restrict network connectivity to authorized systems permits inbound connections from malicious systems. It also permits outbound connections that may facilitate the exfiltration of data.  If you are using a third-party firewall solution, this setting does not apply.   [IMPORTANT] ==== Configuring the built-in packet filter firewall to employ the default deny rule has the potential to interfere with applications on the system in an unpredictable manner. Information System Security Officers (ISSOs) may make the risk-based decision not to configure the built-in packet filter firewall to employ the default deny rule to avoid losing functionality, but they are advised to first fully weigh the potential risks posed to their organization. ====</td>
       <td>Manual</td>
-      <td>/sbin/pfctl -a '*' -sr &&gt; /dev/null | /usr/bin/grep -c "block drop in all"</td>
+      <td>/sbin/pfctl -a '*' -sr &amp;&gt; /dev/null | /usr/bin/grep -c "block drop in all"</td>
       <td>{'integer': 1}</td>
       <td>NOTE: See the firewall supplemental which includes a script that has an example policy to implement this rule.</td>
       <td>AC-4 SC-7(5)</td>
@@ -876,7 +876,7 @@
       <td>Disable Mail App</td>
       <td>The macOS built-in Mail.app _MUST_ be disabled.   The Mail.app contains functionality that can establish connections to Apple's iCloud, even when security controls to disable iCloud access have been put in place.  [IMPORTANT] ==== Some organizations allow the use of the built-in Mail.app for organizational communication. Information System Security Officers (ISSOs) may make the risk-based decision not to disable the macOS built-in Mail.app to avoid losing this functionality, but they are advised to first fully weigh the potential risks posed to their organization. ====</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Applications/Mail.app" && pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
+      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Applications/Mail.app" &amp;&amp; pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
       <td>{'string': 'true'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.applicationaccess.new) payload type:  [source,xml] ---- &lt;key&gt;familyControlsEnabled&lt;/key&gt; &lt;true/&gt; &lt;key&gt;pathBlackList&lt;/key&gt; &lt;array&gt;     &lt;string&gt;/Applications/Mail.app&lt;/string&gt; &lt;/array&gt; ----</td>
       <td>AC-20 CM-7 CM-7(1)</td>
@@ -906,7 +906,7 @@
       <td>Disable Messages App</td>
       <td>The macOS built-in Messages.app _MUST_ be disabled.   The Messages.app establishes a connection to Apple's iCloud service, even when security controls to disable iCloud access have been put in place.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Applications/Messages.app" && pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
+      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Applications/Messages.app" &amp;&amp; pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
       <td>{'string': 'true'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.applicationaccess.new) payload type:  [source,xml] ---- &lt;key&gt;familyControlsEnabled&lt;/key&gt; &lt;true/&gt; &lt;key&gt;pathBlackList&lt;/key&gt; &lt;array&gt;     &lt;string&gt;/Applications/Messages.app&lt;/string&gt; &lt;/array&gt; ----</td>
       <td>AC-20 CM-7 CM-7(1)</td>
@@ -1101,7 +1101,7 @@
       <td>Disable Root Login</td>
       <td>To assure individual accountability and prevent unauthorized access, logging in as root at the login window _MUST_ be disabled.  The macOS system _MUST_ require individuals to be authenticated with an individual authenticator prior to using a group authenticator, and administrator users _MUST_ never log in directly as root.</td>
       <td>Script</td>
-      <td>/usr/bin/dscl . -read /Users/root UserShell 2&gt;&1 | /usr/bin/grep -c "/usr/bin/false"</td>
+      <td>/usr/bin/dscl . -read /Users/root UserShell 2&gt;&amp;1 | /usr/bin/grep -c "/usr/bin/false"</td>
       <td>{'integer': 1}</td>
       <td>[source,bash] ---- /usr/bin/dscl . -create /Users/root UserShell /usr/bin/false ----</td>
       <td>IA-2 IA-2(5)</td>
@@ -1178,7 +1178,7 @@
       <td>Script</td>
       <td>/usr/bin/grep -c "^Ciphers aes256-ctr,aes192-ctr,aes128-ctr" /etc/ssh/ssh_config</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/grep -q '^Ciphers' /etc/ssh/ssh_config && /usr/bin/sed -i.bak  's/.^Ciphers.*/Ciphers aes256-ctr,aes192-ctr,aes128-ctr/' /etc/ssh/ssh_config \|\| /bin/echo 'Ciphers aes256-ctr,aes192-ctr,aes128-ctr' &gt;&gt; /etc/ssh/ssh_config ----</td>
+      <td>[source,bash] ---- /usr/bin/grep -q '^Ciphers' /etc/ssh/ssh_config &amp;&amp; /usr/bin/sed -i.bak  's/.^Ciphers.*/Ciphers aes256-ctr,aes192-ctr,aes128-ctr/' /etc/ssh/ssh_config \|\| /bin/echo 'Ciphers aes256-ctr,aes192-ctr,aes128-ctr' &gt;&gt; /etc/ssh/ssh_config ----</td>
       <td>AC-17(2) IA-7 SC-13 SC-8(1)</td>
       <td>3.1.13 3.13.8 3.13.11</td>
       <td>NaN</td>
@@ -1193,7 +1193,7 @@
       <td>Script</td>
       <td>/usr/bin/grep -c "^MACs hmac-sha2-256,hmac-sha2-512" /etc/ssh/ssh_config</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/grep -q '^MACs' /etc/ssh/ssh_config && /usr/bin/sed -i.bak  's/.*MACs.*/MACs hmac-sha2-256,hmac-sha2-512/' /etc/ssh/ssh_config \|\| /bin/echo 'MACs hmac-sha2-256,hmac-sha2-512' &gt;&gt; /etc/ssh/ssh_config ----</td>
+      <td>[source,bash] ---- /usr/bin/grep -q '^MACs' /etc/ssh/ssh_config &amp;&amp; /usr/bin/sed -i.bak  's/.*MACs.*/MACs hmac-sha2-256,hmac-sha2-512/' /etc/ssh/ssh_config \|\| /bin/echo 'MACs hmac-sha2-256,hmac-sha2-512' &gt;&gt; /etc/ssh/ssh_config ----</td>
       <td>AC-17(2) IA-7 SC-13 SC-8(1)</td>
       <td>3.1.13 3.13.8 3.13.11</td>
       <td>NaN</td>
@@ -1208,7 +1208,7 @@
       <td>Script</td>
       <td>/usr/bin/grep -c "^ServerAliveCountMax 0" /etc/ssh/ssh_config</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/grep -q '^ServerAliveCountMax' /etc/ssh/ssh_config && /usr/bin/sed -i.bak  's/.*ServerAliveCountMax.*/ServerAliveCountMax 0/' /etc/ssh/ssh_config \|\| /bin/echo 'ServerAliveCountMax 0' &gt;&gt; /etc/ssh/ssh_config ----</td>
+      <td>[source,bash] ---- /usr/bin/grep -q '^ServerAliveCountMax' /etc/ssh/ssh_config &amp;&amp; /usr/bin/sed -i.bak  's/.*ServerAliveCountMax.*/ServerAliveCountMax 0/' /etc/ssh/ssh_config \|\| /bin/echo 'ServerAliveCountMax 0' &gt;&gt; /etc/ssh/ssh_config ----</td>
       <td>SC-10</td>
       <td>3.13.9</td>
       <td>NaN</td>
@@ -1223,7 +1223,7 @@
       <td>Script</td>
       <td>/usr/bin/grep -c "^ServerAliveInterval 900" /etc/ssh/ssh_config</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/grep -q '^ServerAliveInterval' /etc/ssh/ssh_config && /usr/bin/sed -i.bak  's/.*ServerAliveInterval.*/ServerAliveInterval 900/' /etc/ssh/ssh_config \|\| /bin/echo 'ServerAliveInterval 900' &gt;&gt; /etc/ssh/ssh_config ----</td>
+      <td>[source,bash] ---- /usr/bin/grep -q '^ServerAliveInterval' /etc/ssh/ssh_config &amp;&amp; /usr/bin/sed -i.bak  's/.*ServerAliveInterval.*/ServerAliveInterval 900/' /etc/ssh/ssh_config \|\| /bin/echo 'ServerAliveInterval 900' &gt;&gt; /etc/ssh/ssh_config ----</td>
       <td>SC-10 AC-12</td>
       <td>3.13.9</td>
       <td>NaN</td>
@@ -1268,7 +1268,7 @@
       <td>Script</td>
       <td>/usr/bin/grep -c "^Ciphers aes256-ctr,aes192-ctr,aes128-ctr" /etc/ssh/sshd_config</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/grep -q '^Ciphers' /etc/ssh/sshd_config && /usr/bin/sed -i.bak  's/.^Ciphers.*/Ciphers aes256-ctr,aes192-ctr,aes128-ctr/' /etc/ssh/sshd_config \|\| /bin/echo 'Ciphers aes256-ctr,aes192-ctr,aes128-ctr' &gt;&gt; /etc/ssh/sshd_config; /bin/launchctl kickstart -k system/com.openssh.sshd ----</td>
+      <td>[source,bash] ---- /usr/bin/grep -q '^Ciphers' /etc/ssh/sshd_config &amp;&amp; /usr/bin/sed -i.bak  's/.^Ciphers.*/Ciphers aes256-ctr,aes192-ctr,aes128-ctr/' /etc/ssh/sshd_config \|\| /bin/echo 'Ciphers aes256-ctr,aes192-ctr,aes128-ctr' &gt;&gt; /etc/ssh/sshd_config; /bin/launchctl kickstart -k system/com.openssh.sshd ----</td>
       <td>AC-17(2) IA-7 SC-13 SC-8(1)</td>
       <td>3.1.13 3.13.8 3.13.11</td>
       <td>SRG-OS-000163-GPOS-00072</td>
@@ -1283,7 +1283,7 @@
       <td>Script</td>
       <td>/usr/bin/grep -c "^MACs hmac-sha2-256,hmac-sha2-512" /etc/ssh/sshd_config</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/grep -q '^MACs' /etc/ssh/sshd_config && /usr/bin/sed -i.bak  's/.*MACs.*/MACs hmac-sha2-256,hmac-sha2-512/' /etc/ssh/sshd_config \|\| /bin/echo 'MACs hmac-sha2-256,hmac-sha2-512' &gt;&gt; /etc/ssh/sshd_config; /bin/launchctl kickstart -k system/com.openssh.sshd ----</td>
+      <td>[source,bash] ---- /usr/bin/grep -q '^MACs' /etc/ssh/sshd_config &amp;&amp; /usr/bin/sed -i.bak  's/.*MACs.*/MACs hmac-sha2-256,hmac-sha2-512/' /etc/ssh/sshd_config \|\| /bin/echo 'MACs hmac-sha2-256,hmac-sha2-512' &gt;&gt; /etc/ssh/sshd_config; /bin/launchctl kickstart -k system/com.openssh.sshd ----</td>
       <td>AC-17(2) IA-7 SC-13 SC-8(1)</td>
       <td>3.1.13 3.13.8 3.13.11</td>
       <td>SRG-OS-000163-GPOS-00072</td>
@@ -1298,7 +1298,7 @@
       <td>Script</td>
       <td>/usr/bin/grep -c "^KexAlgorithms diffie-hellman-group-exchange-sha256" /etc/ssh/sshd_config</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/grep -q '^KexAlgorithms' /etc/ssh/sshd_config && /usr/bin/sed -i.bak 's/.*KexAlgorithms.*/KexAlgorithms diffie-hellman-group-exchange-sha256/' /etc/ssh/sshd_config \|\| /bin/echo 'KexAlgorithms diffie-hellman-group-exchange-sha256' &gt;&gt; /etc/ssh/sshd_config; /bin/launchctl kickstart -k system/com.openssh.sshd ----</td>
+      <td>[source,bash] ---- /usr/bin/grep -q '^KexAlgorithms' /etc/ssh/sshd_config &amp;&amp; /usr/bin/sed -i.bak 's/.*KexAlgorithms.*/KexAlgorithms diffie-hellman-group-exchange-sha256/' /etc/ssh/sshd_config \|\| /bin/echo 'KexAlgorithms diffie-hellman-group-exchange-sha256' &gt;&gt; /etc/ssh/sshd_config; /bin/launchctl kickstart -k system/com.openssh.sshd ----</td>
       <td>AC-17(2) IA-7 MA-4(6)</td>
       <td>NaN</td>
       <td>SRG-OS-000033-GPOS-00014 SRG-OS-000120-GPOS-00061 SRG-OS-000125-GPOS-00065 SRG-OS-000250-GPOS-00093 SRG-OS-000393-GPOS-00173 SRG-OS-000394-GPOS-00174</td>
@@ -1416,7 +1416,7 @@
       <td>Disable Login to Other User's Active and Locked Sessions</td>
       <td>The ability to log in to another user's active or locked session _MUST_ be disabled.   macOS has a privilege that can be granted to any user that will allow that user to unlock active user's sessions. Disabling the admins and/or user's ability to log into another user's active andlocked session prevents unauthorized persons from viewing potentially sensitive and/or personal information.</td>
       <td>Script</td>
-      <td>/usr/bin/security authorizationdb read system.login.screensaver 2&gt;&1 | /usr/bin/grep -c 'use-login-window-ui'</td>
+      <td>/usr/bin/security authorizationdb read system.login.screensaver 2&gt;&amp;1 | /usr/bin/grep -c 'use-login-window-ui'</td>
       <td>{'integer': 1}</td>
       <td>[source,bash] ---- /usr/bin/security authorizationdb write system.login.screensaver "use-login-window-ui" ----</td>
       <td>IA-2 IA-2(5)</td>
@@ -1431,7 +1431,7 @@
       <td>Prohibit User Installation of Software into /Users/</td>
       <td>Users _MUST_ not be allowed to install software into /Users/.   Allowing regular users to install software, without explicit privileges, presents the risk of untested and potentially malicious software being installed on the system. Explicit privileges (escalated or administrative privileges) provide the regular user with explicit capabilities and control that exceeds the rights of a regular user.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Users/" && pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
+      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('familyControlsEnabled'))   let pathlist = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess.new')\   .objectForKey('pathBlackList').js   for ( let app in pathlist ) {       if ( ObjC.unwrap(pathlist[app]) == "/Users/" &amp;&amp; pref1 == true ){           return("true")       }   }   return("false")   } EOS</td>
       <td>{'string': 'true'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.applicationaccess.new) payload type:  [source,xml] ---- &lt;key&gt;familyControlsEnabled&lt;/key&gt; &lt;true/&gt; &lt;key&gt;pathBlackList&lt;/key&gt; &lt;array&gt;     &lt;string&gt;/Users/&lt;/string&gt; &lt;/array&gt; ----</td>
       <td>CM-11(2)</td>
@@ -1478,7 +1478,7 @@
       <td>Script</td>
       <td>/usr/bin/pwpolicy getaccountpolicies | /usr/bin/grep -v "Getting global account policies" | /usr/bin/xmllint --xpath '/plist/dict/array/dict/dict[key="policyAttributeInactiveDays"]/integer' - | /usr/bin/awk -F '[&lt;&gt;]' '{print $3}'</td>
       <td>{'integer': 35}</td>
-      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to disable an inactive user after 35 days, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryAuthentication":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributeLastAuthenticationTime &gt; policyAttributeCurrentTime - (policyAttributeInactiveDays * 24 * 60 * 60)&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Inactive Account&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;policyAttributeInactiveDays&lt;key&gt; &lt;integer&gt;35&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- WARNING: This may not function properly in macOS Catalina versions prior to 10.15.7.  NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
+      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to disable an inactive user after 35 days, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryAuthentication":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributeLastAuthenticationTime &amp;gt; policyAttributeCurrentTime - (policyAttributeInactiveDays * 24 * 60 * 60)&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Inactive Account&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;policyAttributeInactiveDays&lt;key&gt; &lt;integer&gt;35&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- WARNING: This may not function properly in macOS Catalina versions prior to 10.15.7.  NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
       <td>AC-2(3)</td>
       <td>3.5.5 3.5.6</td>
       <td>SRG-OS-000118-GPOS-00060</td>
@@ -1553,7 +1553,7 @@
       <td>Script</td>
       <td>/usr/bin/pwpolicy getaccountpolicies | /usr/bin/grep -v "Getting global account policies" | /usr/bin/xmllint --xpath '/plist/dict/array/dict/dict[key="minimumAlphaCharactersLowerCase"]/integer' - | /usr/bin/awk -F '[&lt;&gt;]' '{print $3}'</td>
       <td>{'integer': 1}</td>
-      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributePassword matches &apos;(.*[a-z].*){1,}+&apos;&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Must have at least 1 lowercase letter&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;minimumAlphaCharactersLowerCase&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
+      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributePassword matches &amp;apos;(.*[a-z].*){1,}+&amp;apos;&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Must have at least 1 lowercase letter&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;minimumAlphaCharactersLowerCase&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
       <td>IA-5(1)</td>
       <td>3.5.1 3.5.2 3.5.7 3.5.8 3.5.9 3.5.10</td>
       <td>SRG-OS-000070-GPOS-00038</td>
@@ -1583,7 +1583,7 @@
       <td>Script</td>
       <td>/usr/bin/pwpolicy getaccountpolicies | /usr/bin/grep -v "Getting global account policies" | /usr/bin/xmllint --xpath '/plist/dict/array/dict/dict[key="policyAttributeMinimumLifetimeHours"]/integer' - | /usr/bin/awk -F '[&lt;&gt;]' '{print $3}'</td>
       <td>{'integer': 24}</td>
-      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require a minimum password lifetime, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributeLastPasswordChangeTime &lt; policyAttributeCurrentTime - (policyAttributeMinimumLifetimeHours * 60 * 60)&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Minimum Password Lifetime&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;policyAttributeMinimumLifetimeHours&lt;/key&gt; &lt;integer&gt;24&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
+      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require a minimum password lifetime, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributeLastPasswordChangeTime &amp;lt; policyAttributeCurrentTime - (policyAttributeMinimumLifetimeHours * 60 * 60)&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Minimum Password Lifetime&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;policyAttributeMinimumLifetimeHours&lt;/key&gt; &lt;integer&gt;24&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
       <td>IA-5</td>
       <td>3.5.7 3.5.8 3.5.9 3.5.10</td>
       <td>SRG-OS-000075-GPOS-00043</td>
@@ -1643,7 +1643,7 @@
       <td>Script</td>
       <td>/usr/bin/pwpolicy getaccountpolicies | /usr/bin/grep -v "Getting global account policies" | /usr/bin/xmllint --xpath '/plist/dict/array/dict/dict[key="minimumAlphaCharactersUpperCase"]/integer' - | /usr/bin/awk -F '[&lt;&gt;]' '{print $3}'</td>
       <td>{'integer': 1}</td>
-      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributePassword matches &apos;(.*[A-Z].*){1,}+&apos;&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Must have at least 1 uppercase letter&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;minimumAlphaCharactersUpperCase&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
+      <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributePassword matches &amp;apos;(.*[A-Z].*){1,}+&amp;apos;&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Must have at least 1 uppercase letter&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;minimumAlphaCharactersUpperCase&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
       <td>IA-5(1)</td>
       <td>3.5.1 3.5.2 3.5.7 3.5.8 3.5.9 3.5.10</td>
       <td>SRG-OS-000069-GPOS-00037</td>
@@ -1909,7 +1909,7 @@
       <td>CCE-84827-5</td>
       <td>sysprefs_bluetooth_sharing_disable</td>
       <td>Disable Bluetooth Sharing</td>
-      <td>Bluetooth Sharing _MUST_ be disabled.   Bluetooth Sharing allows users to wirelessly transmit files between the macOS and Bluetooth-enabled devices, including personally owned cellphones and tablets. A malicious user might introduce viruses or malware onto the system or extract sensitive files via Bluetooth Sharing. When Bluetooth Sharing is disabled, this risk is mitigated.   [NOTE]  ==== The check and fix are for the currently logged in user. To get the currently logged in user, run the following. [source,bash] ---- CURRENT_USER=$( scutil &lt;&lt;&lt; "show State:/Users/ConsoleUser" \| awk '/Name :/ && ! /loginwindow/ { print $3 }' ) ---- ====</td>
+      <td>Bluetooth Sharing _MUST_ be disabled.   Bluetooth Sharing allows users to wirelessly transmit files between the macOS and Bluetooth-enabled devices, including personally owned cellphones and tablets. A malicious user might introduce viruses or malware onto the system or extract sensitive files via Bluetooth Sharing. When Bluetooth Sharing is disabled, this risk is mitigated.   [NOTE]  ==== The check and fix are for the currently logged in user. To get the currently logged in user, run the following. [source,bash] ---- CURRENT_USER=$( scutil &lt;&lt;&lt; "show State:/Users/ConsoleUser" \| awk '/Name :/ &amp;&amp; ! /loginwindow/ { print $3 }' ) ---- ====</td>
       <td>Script</td>
       <td>/usr/bin/sudo -u "$CURRENT_USER" /usr/bin/defaults -currentHost read com.apple.Bluetooth PrefKeyServicesEnabled</td>
       <td>{'boolean': 0}</td>
@@ -1956,7 +1956,7 @@
       <td>Disable Sending Diagnostic and Usage Data to Apple</td>
       <td>The ability to submit diagnostic data to Apple _MUST_ be disabled.  The information system _MUST_ be configured to provide only essential capabilities. Disabling the submission of diagnostic and usage information will mitigate the risk of unwanted data being sent to Apple.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() { let pref1 = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.SubmitDiagInfo')\ .objectForKey('AutoSubmit').js let pref2 = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowDiagnosticSubmission').js if ( pref1 == false && pref2 == false ){     return("true") } else {     return("false") } } EOS</td>
+      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() { let pref1 = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.SubmitDiagInfo')\ .objectForKey('AutoSubmit').js let pref2 = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowDiagnosticSubmission').js if ( pref1 == false &amp;&amp; pref2 == false ){     return("true") } else {     return("false") } } EOS</td>
       <td>{'string': 'true'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.SubmitDiagInfo) payload type:  [source,xml] ---- &lt;key&gt;AutoSubmit&lt;/key&gt; &lt;false/&gt; ----  Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:  [source,xml] ---- &lt;key&gt;allowDiagnosticSubmission&lt;/key&gt; &lt;false/&gt; ----</td>
       <td>SI-11 AC-20 SC-7(10)</td>
@@ -1986,7 +1986,7 @@
       <td>Disable Find My Service</td>
       <td>The Find My service _MUST_ be disabled.  A Mobile Device Management (MDM) solution _MUST_ be used to carry out remote locking and wiping instead of Apple's Find My service.  Apple's Find My service uses a personal AppleID for authentication. Organizations should rely on MDM solutions, which have much more secure authentication requirements, to perform remote lock and remote wipe.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowFindMyDevice'))   let pref2 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowFindMyFriends'))   let pref3 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.icloud.managed')\ .objectForKey('DisableFMMiCloudSetting'))   if ( pref1 == false && pref2 == false && pref3 == true ) {     return("true")   } else {     return("false")   } } EOS</td>
+      <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS function run() {   let pref1 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowFindMyDevice'))   let pref2 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowFindMyFriends'))   let pref3 = ObjC.unwrap($.NSUserDefaults.alloc.initWithSuiteName('com.apple.icloud.managed')\ .objectForKey('DisableFMMiCloudSetting'))   if ( pref1 == false &amp;&amp; pref2 == false &amp;&amp; pref3 == true ) {     return("true")   } else {     return("false")   } } EOS</td>
       <td>{'string': 'true'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:  [source,xml] ---- &lt;key&gt;allowFindMyDevice&lt;/key&gt; &lt;false/&gt; &lt;key&gt;allowFindMyFriends&lt;/key&gt; &lt;false/&gt; ----  Create a configuration profile containing the following keys in the (com.apple.icloud.managed) payload type:  [source,xml] ---- &lt;key&gt;DisableFMMiCloudSetting&lt;/key&gt; &lt;true/&gt; ----</td>
       <td>AC-20 CM-7 CM-7(1)</td>
@@ -2179,7 +2179,7 @@
       <td>CCE-84771-5</td>
       <td>sysprefs_media_sharing_disabled</td>
       <td>Disable Media Sharing</td>
-      <td>Media sharing _MUST_ be disabled.  When Media Sharing is enabled, the computer starts a network listening service that shares the contents of the user's music collection with other users in the same subnet.   The information system _MUST_ be configured to provide only essential capabilities. Disabling Media Sharing helps prevent the unauthorized connection of devices and the unauthorized transfer of information. Disabling Media Sharing mitigates this risk. [NOTE]  ==== The check and fix are for the currently logged in user. To get the currently logged in user, run the following. [source,bash] ---- CURRENT_USER=$( scutil &lt;&lt;&lt; "show State:/Users/ConsoleUser" \| awk '/Name :/ && ! /loginwindow/ { print $3 }' ) ---- ====</td>
+      <td>Media sharing _MUST_ be disabled.  When Media Sharing is enabled, the computer starts a network listening service that shares the contents of the user's music collection with other users in the same subnet.   The information system _MUST_ be configured to provide only essential capabilities. Disabling Media Sharing helps prevent the unauthorized connection of devices and the unauthorized transfer of information. Disabling Media Sharing mitigates this risk. [NOTE]  ==== The check and fix are for the currently logged in user. To get the currently logged in user, run the following. [source,bash] ---- CURRENT_USER=$( scutil &lt;&lt;&lt; "show State:/Users/ConsoleUser" \| awk '/Name :/ &amp;&amp; ! /loginwindow/ { print $3 }' ) ---- ====</td>
       <td>Script</td>
       <td>/usr/bin/sudo -u "$CURRENT_USER" /usr/bin/defaults read com.apple.amp.mediasharingd | /usr/bin/grep -Ec '("public-sharing-enabled" = 0;|"home-sharing-enabled" = 0;)'</td>
       <td>{'integer': 2}</td>
