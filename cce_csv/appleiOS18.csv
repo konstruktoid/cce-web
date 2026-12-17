@@ -207,6 +207,16 @@ CCE-94424-9,os_airplay_outgoing_password_require,Require the User to Enter a Pas
 
 ",IA-3,,,FMT_SMF_EXT.1.1 #40,"AIOS-18-010900
 AIOS-18-010950",,,,ANNEX K,CCI-000063,low,
+,os_airprint_credential_storage_disable,Disable Storage of AirPrint Credentials,"Storage of AirPrint credentials _MUST_ be disabled.
+",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
+
+[source,xml]
+----
+<key>allowAirPrintCredentialsStorage</key>
+<false/>
+----
+
+",CM-6,,,FMT_MOF_EXT.1.2 #47,AIOS-18-016800,,,,,CCI-000366,,
 CCE-94515-4,os_airprint_disable,Disable AirPrint,"The iOS built-in AirPrint capability _MUST_ be disabled.
 
 The service AirPrint _MUST_ be disabled to prevent intendedly printing content on unknown printers and leaking data.
@@ -218,7 +228,7 @@ The service AirPrint _MUST_ be disabled to prevent intendedly printing content o
 <false/>
 ----
 
-",,,,,,,,,,,,
+",CM-6,,,FMT_MOF_EXT.1.2 #47,AIOS-18-016600,,,,Annex K,CCI-000366,,
 CCE-94516-2,os_airprint_force_trusted_TLS,Requires trusted certificates for TLS printing communication,"The service AirPrint _MUST_ be configured to require trusted certificates for TLS printing communication.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -228,7 +238,7 @@ CCE-94516-2,os_airprint_force_trusted_TLS,Requires trusted certificates for TLS 
 <true/>
 ----
 
-",AC-17(02),,,,,,,,ANNEX K,,,
+",AC-17(2),,,FMT_MOF_EXT.1.2 #47,AIOS-18-016900,,,,ANNEX K,CCI-000366,,
 CCE-94425-6,os_allow_contacts_read_managed_sources_unmanaged_destinations_disable,Ensure Managed Apps Cannot Read Unmanaged Contact Accounts,Managed Apps _MUST_ not be allowed to read contacts from unamanged contact destinations. ,Manual, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
 [source,xml]
@@ -375,6 +385,17 @@ Disabling Apple watches is a necessary step to ensuring that the information sys
 
 ",AC-11,,,FMT_MOF_EXT.1.2 #47,AIOS-18-014800,,,,ANNEX K,"CCI-000767
 CCI-002235",medium,
+,os_automatic_app_download_disable,Disallow Automatic Downloads of Apps Purchased on other Apple Devices.,"The automatic download of apps to a mobile device could cause the exposure of sensitive  information when an unauthorized app is installed.
+",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
+
+[source,xml]
+----
+<key>allowAutomaticAppDownloads</key>
+<false/>
+----
+
+","CM-7
+CM-7(1)",,,FMT_MOF_EXT.1.2 #47,AIOS-18-016200,,,,,CCI-000366,,
 CCE-94515-4,os_call_recording_disable,Disable Call Recording,"The built-in Call Recording _MUST_ be disabled in certain organizations or jurisdictions by legal statutes and/or privacy laws.
 
 The Call Recording service announces to all users that a cellular phone call is about to be recorded. When recording stops (either manually by the user or by ending the call), the recording is saved to a new note in the Notes app. This functionality may be prohibited by certain organizations or jurisdictions by legal statutes and/or privacy laws.
@@ -386,7 +407,7 @@ The Call Recording service announces to all users that a cellular phone call is 
 <false/>
 ----
 
-",CM-6,,,FMT_MOF_EXT.1.2 #47,AIOS-18-015700,,,,,CCI-000366,,
+",CM-6,,,FMT_MOF_EXT.1.2 #47,AIOS-18-015700,,,,ANNEX K,CCI-000366,,
 CCE-94520-4,os_chat_disable,Prevent the usage of iMessage,"The iOS device _MUST_ be configured to disable iMessage on the device to prevent receiving malicious content via iMessage.  
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -516,7 +537,7 @@ CCE-94437-1,os_erase_contents_and_settings_disable,Ensure Allow Erase All Conten
 
 ","CM-6
 CM-7
-CM-7(1)",,,,,3.2.1.12 (level 1 - Institutionally-Owned Devices),4.1,,,,,
+CM-7(1)",,,FMT_SMF.1.1 #47,AIOS-18-016000,3.2.1.12 (level 1 - Institutionally-Owned Devices),4.1,,,CCI-000366,,
 CCE-94516-2,os_esim_delete,Ensure the eSIM Contents are Deleted When Device is Erased,"An eSIM may contain sensitive data and must be wiped of data when the mobile device is wiped to protect sensitive data from exposure.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -536,7 +557,7 @@ CCE-94524-6,os_esim_transfers_disable,Ensure the ability to transfer an eSIM is 
 <false/>
 ----
 
-",,,,,,,,,,,,
+",CM-7,,,FMT_MOF_EXT.1.2 #47,AIOS-18-017900,,,,,CCI-000366,,
 CCE-94525-3,os_exchange_SMIME_encryption_certificate_overwirte_disable,Disable changing the S/MIME encryption settings.,"The iOS device needs some specific configurations for the Exchange setup to meet the minimum requirements.
 
 The usage of S/MIME encryption _MUST_ be configured to set mail signing as the default.
@@ -633,6 +654,24 @@ The synchronization of recent addresses _MUST_ be prevented not to synchronize s
 ----
 
 ",,,,,,,,,ANNEX D (Section 5.6.1 - Mail),,,
+CCE-94468-6,os_exchange_notes_disable,Ensure Notes service is disabled for Exchange ActiveSync,Exchange ActiveSync Notes service can be disabled for an account. Note: The user can reenable the Notes service unless the setting EnableNotesUserOverridable is set to false.,Manual, ,,"Create a configuration profile containing the following keys in the (com.apple.eas.account) payload type:
+
+[source,xml]
+----
+<key>EnableNotes</key>
+<true/>
+----
+
+",,,,FMT_SMF_EXT.1.1 #47,AIOS-18-011300,,,,ANNEX D (Section 5.6.1 - Mail),CCI-000764,medium,
+CCE-94468-6,os_exchange_notes_user_override_disable,Ensure Notes service override is disabled for Exchange ActiveSync,Exchange ActiveSync Notes service can be disabled for a user. Setting EnableNotesUserOverridable to false prevents the user from altering the service status.,Manual, ,,"Create a configuration profile containing the following keys in the (com.apple.eas.account) payload type:
+
+[source,xml]
+----
+<key>EnableNotesUserOverridable</key>
+<false/>
+----
+
+",,,,FMT_SMF_EXT.1.1 #47,AIOS-18-011300,,,,ANNEX D (Section 5.6.1 - Mail),CCI-000764,medium,
 CCE-94533-7,os_exchange_peraccountVPN,Enforce per account VPN for managed Mail accounts.,"The iOS device needs some specific configurations for the Exchange setup to meet the minimum requirements. 
 
 When leveraging per account VPN configurations mail, calendar and contacts need to be configured to leverage the specific VPNUUID in addition.
@@ -657,6 +696,24 @@ The setting, prevent moving to another account _MUST_ be configured to prevent d
 ----
 
 ",,,,,,,,,ANNEX D (Section 5.6.1 - Mail),,,
+CCE-94468-6,os_exchange_reminders_disable,Ensure Reminders service is disabled for Exchange ActiveSync,Exchange ActiveSync system can disable the Reminders service for an account. Note: The user can reenable the Notes service unless the setting 'EnableRemindersUserOverridable' is set to false.,Manual, ,,"Create a configuration profile containing the following keys in the (com.apple.eas.account) payload type:
+
+[source,xml]
+----
+<key>EnableReminders</key>
+<false/>
+----
+
+",,,,FMT_SMF_EXT.1.1 #47,AIOS-18-011300,,,,ANNEX D (Section 5.6.1 - Mail),CCI-000764,medium,
+CCE-94468-6,os_exchange_reminders_user_override_disable,Ensure Reminders service override is disabled for Exchange ActiveSync,"Exchange ActiveSync system can disable the Reminders service for an account, but it can be reenabled by the user. The Reminders service is completely disabled when the 'EnableRemindersUserOverridable' setting is set to 'false'.",Manual, ,,"Create a configuration profile containing the following keys in the (com.apple.eas.account) payload type:
+
+[source,xml]
+----
+<key>EnableRemindersUserOverridable</key>
+<false/>
+----
+
+",,,,FMT_SMF_EXT.1.1 #47,AIOS-18-011300,,,,ANNEX D (Section 5.6.1 - Mail),CCI-000764,medium,
 CCE-94517-0,os_external_intelligence_integration_disable,External Intelligence Integrations Must Be Disabled,"The external intelligence integration feature of Apple Intelligence allows information to be downloaded from the device and processed by an external application in the cloud. The external intelligence integration feature of Apple Intelligence increases the risk of compromise of sensitive information.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -683,6 +740,17 @@ The external intelligence integration feature of Apple Intelligence allows infor
 ","CM-6
 CM-7
 AC-20",,,FMT_MOF_EXT.1.2 #47,AIOS-18-015400,,,,,CCI-000366,medium,
+,os_facetime_disable,Disable FaceTime App,"FaceTime _MUST_ be disabled.
+",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
+
+[source,xml]
+----
+<key>allowVideoConferencing</key>
+<false/>
+----
+
+","CM-6
+CM-7",,,FMT_MOF_EXT.1.2 #47,AIOS-18-017800,,,,,CCI-000366,high,
 CCE-94438-9,os_files_network_drive_access_disable,Ensure Allow network drive access in Files app is set to Disabled,"Network drive acces in Files app _MUST_ be disabled.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -759,11 +827,8 @@ CCE-94535-2,os_genmoji_disable,Ensure the ability to create Genmojis is set to D
 <false/>
 ----
 
-","AC-20
-AC-20(1)
-CM-7
-CM-7(1)
-SC-7(10)",,,,,,,,,,,
+","CM-7
+CM-7(1)",,,FMT_MOF_EXT.1.2 #47,AIOS-18-017400,,,,,CCI-000366,,
 CCE-94443-9,os_handoff_disable,Disable Handoff,"Handoff _MUST_ be disabled. 
 
 Handoff allows you to continue working on a document or project when the user switches from one Apple device to another. Disabling Handoff prevents data transfers to unauthorized devices.
@@ -781,6 +846,16 @@ CM-7
 CM-7(1)",,,FMT_SMF_EXT.1.1 #47,AIOS-18-010800,2.2.1.11 (level 2 - End-User Owned Devices)3.2.1.24 (level 2 - Institutionally-Owned Devices),3.3,,ANNEX K,"CCI-000366
 CCI-000370
 CCI-000381",low,
+,os_ibeacon_airprint_disable,Disable Discovery of AirPrint Printers using iBeacons,"iBeacon discovery _MUST_ be disabled to prevent AirPrint Bluebooth beacons from being potentially exploited for network phishing.
+",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
+
+[source,xml]
+----
+<key>allowAirPrintiBeaconDiscovery</key>
+<false/>
+----
+
+",CM-6,,,FMT_MOF_EXT.1.2 #47,AIOS-18-016700,,,,,CCI-000366,,
 CCE-94536-0,os_image_playground_disable,Ensure the ability to use AI image generation is set to Disabled,"AI image generation _MUST_ be disabled.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -790,11 +865,8 @@ CCE-94536-0,os_image_playground_disable,Ensure the ability to use AI image gener
 <false/>
 ----
 
-","AC-20
-AC-20(1)
-CM-7
-CM-7(1)
-SC-7(10)",,,,,,,,,,,
+","CM-7
+CM-7(1)",,,FMT_MOF_EXT.1.2 #47,AIOS-18-017300,,,,,CCI-000366,,
 CCE-94519-6,os_image_wand_disable,Disable Apple Intelligence ImageWand,Apple Intelligence features such as Apple ImageWand that use off device AI _MUST_ be disabled.,Configuration Profile, ,{'string': 'false'},"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
 [source,xml]
@@ -803,7 +875,7 @@ CCE-94519-6,os_image_wand_disable,Disable Apple Intelligence ImageWand,Apple Int
 <false/>
 ----
 
-",,,,,,,,,ANNEX K,,,
+",CM-7,,,FMT_MOF_EXT.1.2 #47,AIOS-18-017200,,,,ANNEX K,CCI-000366,,
 CCE-94444-7,os_install_configuration_profile_disable,Ensure Allow Installing Configuration Profiles is Set to Disabled,"Configuration profiles _MUST_ be installed via an organization's MDM.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -953,6 +1025,26 @@ CCE-94450-4,os_modify_cellular_data_app_settings_disable,Ensure Allow modifying 
 
 ","CM-7
 CM-7(1)",,,,,3.2.1.18 (level 2 - Institutionally-Owned Devices),4.1,,,,,
+,os_movie_content_allowed,Disable Movie Content,"Movie Rating content _MUST_ be set to 0 on the device.
+
+Possible values, with the U.S. description of the rating level:
+
+- `1000`: All
+- `500`: NC-17
+- `400`: R
+- `300`: PG-13
+- `200`: PG
+- `100`: G
+- `0`: None
+",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
+
+[source,xml]
+----
+<key>ratingMovies</key>
+<integer>0</integer>
+----
+
+",CM-7,,,FMT_MOF_EXT.1.2 #47,AIOS-18-017000,,,,,CCI-000366,,
 CCE-94541-0,os_network_known_only,Only allow known networks,"The iOS device _MUST_ be configured to only allow known networks in case only trustworthy networks can be used. This can have a limitation on connectivity especially when devices are used in area with low or no network connectivity. 
 ",Configuration Profile, ,{'string': 'true'},"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -1047,7 +1139,7 @@ CCE-94454-6,os_pairing_non_configurator_hosts_disable,Ensure Allow pairing with 
 
 ","CM-6
 CM-7
-CM-7(1)",,,,,3.2.1.20 (level 2 - Institutionally-Owned Devices),4.8,,ANNEX K,,,
+CM-7(1)",,,FMT_MOF_EXT.1.2 #47,AIOS-18-016500,3.2.1.20 (level 2 - Institutionally-Owned Devices),4.8,,ANNEX K,CCI-000366,,
 CCE-94455-3,os_password_autofill_disable,Disable Password Autofill,"Password Autofill _MUST_ be disabled. 
 
 iOS allows users to save passwords and use the Password Autofill feature in Safari and compatible apps. To protect against malicious users gaining access to the device, this feature _MUST_ be disabled to prevent users from being prompted to save passwords in applications.
@@ -1156,6 +1248,18 @@ CCE-94545-1,os_rapid_security_responses_remove_disable,Disallow to remove Rapid 
 ","SI-2
 SI-2(5)
 SI-3",,,,,,,,ANNEX D (Section 6.3.1.3 - Rapid security response),,,
+,os_rcs_messaging_disable,Disable RCS messaging,"This setting disables RCS messaging, supported on iOS 18.1 and later, to prevent enhanced messaging with non-iPhone users. 
+
+RCS enables sending messages, photos, and videos via cellular data but is not available on all carriers.
+",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
+
+[source,xml]
+----
+<key>allowRCSMessaging</key>
+<false/>
+----
+
+",,,,,,,,,Annex K,,,
 CCE-94459-5,os_require_managed_pasteboard_enforce,Ensure copy/paste of data from Managed to Unmanaged Applications is Disabled,"The device _MUST_ be configured to disable copy/paste of data from managed to unmanaged applications.
 
 If 'true', copy and paste functionality respects the 'allowOpenFromManagedToUnmanaged' and 'allowOpenFromUnmanagedToManaged' restrictions. ",Manual,,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
@@ -1316,7 +1420,7 @@ Apple's Siri service does not provide an organization with enough control over t
 CM-7
 CM-7(1)
 SC-7(10)",,,,,,,,ANNEX K,,,
-CCE-94551-9,os_siri_assistant_diable,Disable Siri service,"The iOS built-in Siri service _MUST_ be disabled to prevent organizational data from being synchronized to Apple servers.
+CCE-94551-9,os_siri_assistant_disable,Disable Siri service,"The iOS built-in Siri service _MUST_ be disabled to prevent organizational data from being synchronized to Apple servers.
 
 Apple's Siri service does not provide an organization with enough control over the storage and access of data, and, therefore, automated synchronization _MUST_ be controlled by an organization approved service.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
@@ -1330,7 +1434,8 @@ Apple's Siri service does not provide an organization with enough control over t
 ","AC-20
 CM-7
 CM-7(1)
-SC-7(10)",,,,,,,,ANNEX K,,high,
+SC-7(10)",,,FMT_MOF_EXT.1.2 #47,"AIOS-18-016100
+AIOS-18-016300",,,,ANNEX K,CCI-000366,high,
 CCE-94552-7,os_siri_server_logging_disable,Disallow Siri server side logging,"The iOS built-in Siri service _MUST_ be disabled to prevent organizational data from being synchronized to Apple servers.
 
 Apple's Siri service does not provide an organization with enough control over the storage and access of data, and, therefore, automated synchronization _MUST_ be controlled by an organization approved service.  
@@ -1360,7 +1465,7 @@ Apple's Siri service does not provide an organization with enough control over t
 ","AC-20
 CM-7
 CM-7(1)
-SC-7(10)",,,,,,,,ANNEX K,,,
+SC-7(10)",,,FMT_MOF_EXT.1.2 #47,AIOS-18-016200,,,,ANNEX K,CCI-000366,,
 CCE-94467-8,os_siri_when_locked_disabled,Ensure Allow Siri while device is locked is set to Disabled,"Accessing Siri while the device is locked _MUST_ be disabled.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 
@@ -1429,6 +1534,27 @@ CCE-94556-8,os_system_settings_find_my_friends_modification_disable,Disable Find
 ","AC-20
 CM-7
 CM-7(1)",,,,,,,,ANNEX K,,,
+,os_tv_content_allowed,Disable Movie Content,"TV Rating content _MUST_ be set to 0 on the device.
+
+Possible values, with the U.S. description of the rating level:
+
+- `1000`: All
+- `600`: TV-MA
+- `500`: TV-14
+- `400`: TV-PG
+- `300`: TV-G
+- `200`: TV-Y7
+- `100`: TV-Y
+- `0`: None
+",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
+
+[source,xml]
+----
+<key>ratingTVShows</key>
+<integer>0</integer>
+----
+
+",CM-7,,,FMT_MOF_EXT.1.2 #47,AIOS-18-017100,,,,,CCI-000366,,
 CCE-94557-6,os_unpaired_boot_disable,Disable the option to recover the device via an unpaired host,"The iOS device _MUST_ be configured to disable unpaired devices to boot devices into recovery.
 ",Configuration Profile, ,,"Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:
 

@@ -1231,7 +1231,7 @@
       <td>Enable Authenticated Root</td>
       <td>Authenticated Root _MUST_ be enabled.  When Authenticated Root is enabled the macOS is booted from a signed volume that is cryptographically protected to prevent tampering with the system volume.  NOTE: Authenticated Root is enabled by default on macOS systems.  WARNING: If more than one partition with macOS is detected, the csrutil command will hang awaiting input.</td>
       <td>Script</td>
-      <td>/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c "AuthenticatedRootVolumeEnabled = 1;"</td>
+      <td>/usr/libexec/mdmclient QuerySecurityInfo 2&gt;/dev/null | /usr/bin/grep -c "AuthenticatedRootVolumeEnabled = 1;"</td>
       <td>{'integer': 1}</td>
       <td>[source,bash] ---- /usr/bin/csrutil authenticated-root enable ---- NOTE: To re-enable "Authenticated Root", boot the affected system into "Recovery" mode, launch "Terminal" from the "Utilities" menu, and run the command.</td>
       <td>AC-3 CM-5 SC-34 SI-7(6) SI-7 MA-4(1)</td>
@@ -1649,9 +1649,9 @@
       <td>Access to External Storage Must Be Defined</td>
       <td>Access to external storage _MUST_ be managed.   NOTE: Apple's built in method using declative device management method only allows you to set external storage manament to Allowed, ReadOnly, and Disallowed.</td>
       <td>Manual</td>
-      <td>/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq '.Restrictions | .ExternalStorage'</td>
+      <td>/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq --raw-output '.Restrictions.ExternalStorage'</td>
       <td>{'string': 'Allowed'}</td>
-      <td>This is implemented by a Declarative Device Management.</td>
+      <td>This is implemented by Declarative Device Management (DDM).</td>
       <td>MP-7</td>
       <td>03.08.07</td>
       <td>NaN</td>
@@ -1945,7 +1945,7 @@
       <td>APPL-15-002068</td>
       <td>5.1.1 (level 1)</td>
       <td>3.3</td>
-      <td>AC.L1-3.1.1 AC.L2-3.1.5</td>
+      <td>AC.L1-3.1.1 AC.L1-3.1.2 AC.L2-3.1.5 AC.L2-3.1.6</td>
       <td>NaN</td>
       <td>CCI-000366</td>
       <td>medium</td>
@@ -2044,7 +2044,7 @@
       <td>os_iphone_mirroring_disable</td>
       <td>Disable iPhone Mirroring</td>
       <td>iPhone Mirroing _MUST_ be disabled to prevent file transfers to or from unauthorized devices. Disabling iPhone Mirroring also prevents potentially unauthorized applications from appearing as if they are installed on the Mac.</td>
-      <td>Manual</td>
+      <td>Configuration Profile</td>
       <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowiPhoneMirroring').js EOS</td>
       <td>{'string': 'false'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.applicationaccess) payload type:  [source,xml] ---- &lt;key&gt;allowiPhoneMirroring&lt;/key&gt; &lt;false/&gt; ----</td>
@@ -2265,9 +2265,9 @@
       <td>Network Storage Must Be Restricted</td>
       <td>Network Storage _MUST_ be restricted.   NOTE: Apple's built in method using declative device management method only allows you to set network storage manament to Allowed, ReadOnly, and Disallowed.</td>
       <td>Manual</td>
-      <td>/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq '.Restrictions | .ExternalStorage'</td>
+      <td>/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq --raw-output '.Restrictions.NetworkStorage'</td>
       <td>{'string': 'Allowed'}</td>
-      <td>This is implemented by a Declarative Device Management.</td>
+      <td>This is implemented by Declarative Device Management (DDM).</td>
       <td>AC-20(4)</td>
       <td>NaN</td>
       <td>NaN</td>
@@ -2727,7 +2727,7 @@
       <td>Enable Recovery Lock</td>
       <td>A recovery lock password _MUST_ be enabled and set.  Single user mode, recovery mode, the Startup Manager, and several other tools are available on macOS by holding down specific key combinations during startup. Setting a recovery lock restricts access to these tools.  IMPORTANT: Recovery lock passwords are not supported on Intel devices. This rule is only applicable to Apple Silicon devices.</td>
       <td>Manual</td>
-      <td>/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c "IsRecoveryLockEnabled = 1"</td>
+      <td>/usr/libexec/mdmclient QuerySecurityInfo 2&gt;/dev/null | /usr/bin/grep -c "IsRecoveryLockEnabled = 1"</td>
       <td>{'integer': 1}</td>
       <td>NOTE: The SetRecoveryLock command can be used to set a Recovery Lock password and must be from your MDM.</td>
       <td>AC-6</td>
@@ -2979,7 +2979,7 @@
       <td>NaN</td>
       <td>NaN</td>
       <td>4.3</td>
-      <td>AC.L2-3.1.10</td>
+      <td>NaN</td>
       <td>NaN</td>
       <td>CCI-000057</td>
       <td>medium</td>
@@ -2991,7 +2991,7 @@
       <td>Ensure Secure Boot Level Set to Full</td>
       <td>The Secure Boot security setting _MUST_ be set to full.  Full security is the default Secure Boot setting in macOS. During startup, when Secure Boot is set to full security, the Mac will verify the integrity of the operating system before allowing the operating system to boot.  NOTE: This will only return a proper result on a T2 or Apple Silicon Macs.</td>
       <td>Manual</td>
-      <td>/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c "SecureBootLevel = full"</td>
+      <td>/usr/libexec/mdmclient QuerySecurityInfo 2&gt;/dev/null | /usr/bin/grep -c "SecureBootLevel = full"</td>
       <td>{'integer': 1}</td>
       <td>NOTE: Boot into Recovery Mode and enable Full Secure Boot</td>
       <td>SI-7 SI-7(1) SI-7(5) SI-6</td>
@@ -3059,7 +3059,7 @@
       <td>Script</td>
       <td>/usr/bin/csrutil status | /usr/bin/grep -c 'System Integrity Protection status: enabled.'</td>
       <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/csrutil enable ---- NOTE: To reenable "System Integrity Protection", boot the affected system into "Recovery" mode, launch "Terminal" from the "Utilities" menu, and run the command.</td>
+      <td>[source,bash] ---- /usr/bin/csrutil enable ---- NOTE: To re-enable "System Integrity Protection", boot the affected system into "Recovery" mode, launch "Terminal" from the "Utilities" menu, and run the command.</td>
       <td>AC-3 AU-9 AU-9(3) CM-5 CM-5(6) SC-4 SI-2 SI-7</td>
       <td>03.01.02 03.03.08 03.04.05 03.13.04</td>
       <td>SRG-OS-000256-GPOS-00097 SRG-OS-000057-GPOS-00027 SRG-OS-000062-GPOS-00031 SRG-OS-000051-GPOS-00024 SRG-OS-000054-GPOS-00025 SRG-OS-000278-GPOS-00108 SRG-OS-000080-GPOS-00048 SRG-OS-000059-GPOS-00029 SRG-OS-000138-GPOS-00069 SRG-OS-000257-GPOS-00098 SRG-OS-000258-GPOS-00099 SRG-OS-000259-GPOS-00100 SRG-OS-000122-GPOS-00063 SRG-OS-000058-GPOS-00028</td>
@@ -3363,7 +3363,7 @@
       <td>CCE-94589-9</td>
       <td>os_sshd_per_source_penalties_configure</td>
       <td>Configure SSHD PerSourcePenalties</td>
-      <td>If SSHD is enabled then it _MUST_ be configured with the Per Source Penalties configured.  Per Source Penalities controls penalties for various conditions that may represent attacks on sshd.  Penalties are enabled by default.  NOTE: On macOS 15.2 and higher the SSH configuration can be reset to the macOS default by running /usr/libexec/reset-ssh-configuration.</td>
+      <td>If SSHD is enabled then it _MUST_ be configured with the Per Source Penalties configured.  Per Source Penalties controls penalties for various conditions that may represent attacks on sshd.  Penalties are enabled by default.  NOTE: On macOS 15.2 and higher the SSH configuration can be reset to the macOS default by running /usr/libexec/reset-ssh-configuration.</td>
       <td>Script</td>
       <td>/usr/sbin/sshd -G | /usr/bin/grep -q "persourcepenalties no" &amp;&amp; echo "no" || echo "yes"</td>
       <td>{'string': 'yes'}</td>
@@ -3649,11 +3649,11 @@
       <td>CCE-94322-5</td>
       <td>os_unlock_active_user_session_disable</td>
       <td>Disable Login to Other User's Active and Locked Sessions</td>
-      <td>The ability to log in to another user's active or locked session _MUST_ be disabled.  macOS has a privilege that can be granted to any user that will allow that user to unlock active user's sessions. Disabling the admins and/or user's ability to log into another user's active and locked session prevents unauthorized persons from viewing potentially sensitive and/or personal information.  NOTE: Configuring this setting will change the user experience and disable TouchID from unlocking the screensaver. To restore the user experience and allow TouchID to unlock the screensaver, you can run `/usr/bin/sudo /usr/bin/defaults write /Library/Preferences/com.apple.loginwindow screenUnlockMode -int 1`. This setting can also be deployed with a configuration profile.  WARNING: This rule may cause issues when platformSSO is configured.</td>
+      <td>The ability to log in to another user's active or locked session _MUST_ be disabled.  macOS has a privilege that can be granted to any user that will allow that user to unlock active user's sessions. Disabling the admins and/or user's ability to log into another user's active and locked session prevents unauthorized persons from viewing potentially sensitive and/or personal information.  NOTE: Configuring this setting will change the user experience and disable TouchID from unlocking the screensaver. A configuration profile will be generated to include the setting that restores the expected behavior. You can also apply the settings using `/usr/bin/sudo /usr/bin/defaults write /Library/Preferences/com.apple.loginwindow screenUnlockMode -int 1`.  WARNING: This rule may cause issues when platformSSO is configured.</td>
       <td>Script</td>
-      <td>/usr/bin/security authorizationdb read system.login.screensaver 2&gt;&amp;1 | /usr/bin/grep -c '&lt;string&gt;authenticate-session-owner&lt;/string&gt;'</td>
-      <td>{'integer': 1}</td>
-      <td>[source,bash] ---- /usr/bin/security authorizationdb write system.login.screensaver "authenticate-session-owner" ----</td>
+      <td>RESULT="FAIL" SS_RULE=$(/usr/bin/security -q authorizationdb read system.login.screensaver  2&gt;&amp;1 | /usr/bin/xmllint --xpath "//dict/key[.='rule']/following-sibling::array[1]/string/text()" -)  if [[ "${SS_RULE}" == "authenticate-session-owner" ]]; then     RESULT="PASS" else     PSSO_CHECK=$(/usr/bin/security -q authorizationdb read "$SS_RULE"  2&gt;&amp;1 | /usr/bin/xmllint --xpath '//key[.="rule"]/following-sibling::array[1]/string/text()' -)     if /usr/bin/grep -Fxq "authenticate-session-owner" &lt;&lt;&lt;"$PSSO_CHECK"; then         RESULT="PASS"     fi fi  echo $RESULT</td>
+      <td>{'string': 'PASS'}</td>
+      <td>Create a configuration profile containing the following keys in the (com.apple.loginwindow) payload type:  [source,xml] ---- &lt;key&gt;screenUnlockMode&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; ----</td>
       <td>IA-2 IA-2(5)</td>
       <td>03.05.01</td>
       <td>SRG-OS-000109-GPOS-00056 SRG-OS-000104-GPOS-00051</td>
@@ -3717,9 +3717,9 @@
       <td>Ensure No World Writable Files Exist in the Library Folder</td>
       <td>Folders in /System/Volumes/Data/Library _MUST_ not be world-writable.  NOTE: Some vendors are known to create world-writable folders to the System Library folder. You may need to add more exclusions to this check and fix to match your environment.</td>
       <td>Script</td>
-      <td>/usr/bin/find /System/Volumes/Data/Library -type d -perm -2 -ls 2&gt;&amp;1 | /usr/bin/grep -v Caches | /usr/bin/grep -v /Preferences/Audio/Data | /usr/bin/wc -l | /usr/bin/xargs</td>
+      <td>/usr/bin/find /Library -type d -perm -002 ! -perm -1000 ! -xattrname com.apple.rootless 2&gt;/dev/null | /usr/bin/wc -l | /usr/bin/xargs</td>
       <td>{'integer': 0}</td>
-      <td>[source,bash] ---- IFS=$'\n' for libPermissions in $( /usr/bin/find /System/Volumes/Data/Library -type d -perm -2 2&gt;&amp;1 | /usr/bin/grep -v Caches | /usr/bin/grep -v /Preferences/Audio/Data ); do   /bin/chmod -R o-w "$libPermissions" done ----</td>
+      <td>[source,bash] ---- IFS=$'\n' for libPermissions in $(/usr/bin/find /Library -type d -perm -002 ! -perm -1000 ! -xattrname com.apple.rootless 2&gt;/dev/null); do   /bin/chmod -R o-w "$libPermissions" done ----</td>
       <td>NaN</td>
       <td>NaN</td>
       <td>NaN</td>
@@ -3805,8 +3805,8 @@
       <td>Limit Consecutive Failed Login Attempts to 3</td>
       <td>The macOS _MUST_ be configured to limit the number of failed login attempts to a maximum of 3. When the maximum number of failed attempts is reached, the account _MUST_ be locked for a period of time after.  This rule protects against malicious users attempting to gain access to the system via brute-force hacking methods.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributeMaximumFailedAuthentications"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &lt;= 3) {print "yes"} else {print "no"}}' | /usr/bin/uniq</td>
-      <td>{'string': 'yes'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributeMaximumFailedAuthentications"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &lt;= 3) {print "pass"} else {print "fail"}}' | /usr/bin/uniq</td>
+      <td>{'string': 'pass'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:  [source,xml] ---- &lt;key&gt;maxFailedAttempts&lt;/key&gt; &lt;integer&gt;3&lt;/integer&gt; ----</td>
       <td>AC-7</td>
       <td>03.01.08</td>
@@ -3827,8 +3827,8 @@
       <td>Set Account Lockout Time to 15 Minutes</td>
       <td>The macOS _MUST_ be configured to enforce a lockout time period of at least 15 minutes when the maximum number of failed logon attempts is reached.  This rule protects against malicious users attempting to gain access to the system via brute-force hacking methods.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="autoEnableInSeconds"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1/60 &gt;= 15 ) {print "yes"} else {print "no"}}' | /usr/bin/uniq</td>
-      <td>{'string': 'yes'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="autoEnableInSeconds"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1/60 &gt;= 15 ) {print "pass"} else {print "fail"}}' | /usr/bin/uniq</td>
+      <td>{'string': 'pass'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:  [source,xml] ---- &lt;key&gt;minutesUntilFailedLoginReset&lt;/key&gt; &lt;integer&gt;15&lt;/integer&gt; ----</td>
       <td>AC-7</td>
       <td>03.01.08</td>
@@ -3891,10 +3891,10 @@
       <td>CCE-94337-3</td>
       <td>pwpolicy_history_enforce</td>
       <td>Prohibit Password Reuse for a Minimum of 5 Generations</td>
-      <td>The macOS _MUST_ be configured to enforce a password history of at least 5 previous passwords when a password is created.  This rule ensures that users are  not allowed to re-use a password that was used in any of the 5 previous password generations.  Limiting password reuse protects against malicious users attempting to gain access to the system via brute-force hacking methods.  NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.</td>
+      <td>The macOS _MUST_ be configured to enforce a password history of at least 5 previous passwords when a password is created.  This rule ensures that users are  not allowed to reuse a password that was used in any of the 5 previous password generations.  Limiting password reuse protects against malicious users attempting to gain access to the system via brute-force hacking methods.  NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributePasswordHistoryDepth"]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 5 ) {print "yes"} else {print "no"}}' | /usr/bin/uniq</td>
-      <td>{'string': 'yes'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributePasswordHistoryDepth"]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 5 ) {print "pass"} else {print "fail"}}' | /usr/bin/uniq</td>
+      <td>{'string': 'pass'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:  [source,xml] ---- &lt;key&gt;pinHistory&lt;/key&gt; &lt;integer&gt;5&lt;/integer&gt; ----</td>
       <td>IA-5(1)</td>
       <td>03.05.07</td>
@@ -3915,8 +3915,8 @@
       <td>Require Passwords Contain a Minimum of One Lowercase Character</td>
       <td>The macOS _MUST_ be configured to require at least one lower-case character be used when a password is created.  This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.  NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.  NOTE: macOS 14 supports password policy complexity with custom regex deployed with a mobileconfig file. To use a mobileconfig file use *pwpolicy_custom_regex_enforce*.</td>
       <td>Script</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="minimumAlphaCharactersLowerCase"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 1 ) {print "yes"} else {print "no"}}'</td>
-      <td>{'string': 'yes'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="minimumAlphaCharactersLowerCase"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 1 ) {print "pass"} else {print "fail"}}'</td>
+      <td>{'string': 'pass'}</td>
       <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributePassword matches &amp;apos;(.*[a-z].*){1,}+&amp;apos;&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Must have at least 1 lowercase letter&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;minimumAlphaCharactersLowerCase&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
       <td>IA-5(1)</td>
       <td>03.05.07</td>
@@ -3937,8 +3937,8 @@
       <td>Restrict Maximum Password Lifetime to 60 Days</td>
       <td>The macOS _MUST_ be configured to enforce a maximum password lifetime limit of at least 60 days.  This rule ensures that users are forced to change their passwords frequently enough to prevent malicious users from gaining and maintaining access to the system.  NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributeExpiresEveryNDays"]/following-sibling::*[1]/text()' -</td>
-      <td>{'integer': 60}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributeExpiresEveryNDays"]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 &lt;= 60 ) {print "pass"} else {print "fail"}}' | /usr/bin/uniq</td>
+      <td>{'string': 'pass'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:  [source,xml] ---- &lt;key&gt;maxPINAgeInDays&lt;/key&gt; &lt;integer&gt;60&lt;/integer&gt; ----</td>
       <td>IA-5</td>
       <td>03.05.12</td>
@@ -3959,8 +3959,8 @@
       <td>Require a Minimum Password Length of 15 Characters</td>
       <td>The macOS _MUST_ be configured to require a minimum of 15 characters be used when a password is created.  This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.  NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath 'boolean(//*[contains(text(),"policyAttributePassword matches '\''.{15,}'\''")])' -</td>
-      <td>{'string': 'true'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt;/dev/null | tail +2 | grep -oE "policyAttributePassword matches '.\{[0-9]+," | awk -F'[{,]' -v ODV=15 '{if ($2 &gt; max) max=$2} END {print (max &gt;= ODV) ? "pass" : "fail"}'</td>
+      <td>{'string': 'pass'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:  [source,xml] ---- &lt;key&gt;minLength&lt;/key&gt; &lt;integer&gt;15&lt;/integer&gt; ----</td>
       <td>IA-5(1)</td>
       <td>03.05.07</td>
@@ -3981,8 +3981,8 @@
       <td>Set Minimum Password Lifetime to 24 Hours</td>
       <td>The macOS _MUST_ be configured to enforce a minimum password lifetime limit of 24 hours.  This rule discourages users from cycling through their previous passwords to get back to a preferred one.  NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.</td>
       <td>Script</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributeMinimumLifetimeHours"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 24 ) {print "yes"} else {print "no"}}'</td>
-      <td>{'string': 'yes'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="policyAttributeMinimumLifetimeHours"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 24 ) {print "pass"} else {print "fail"}}'</td>
+      <td>{'string': 'pass'}</td>
       <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require a minimum password lifetime, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributeLastPasswordChangeTime &amp;lt; policyAttributeCurrentTime - (policyAttributeMinimumLifetimeHours * 60 * 60)&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Minimum Password Lifetime&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;policyAttributeMinimumLifetimeHours&lt;/key&gt; &lt;integer&gt;24&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
       <td>IA-5</td>
       <td>03.05.12</td>
@@ -4025,8 +4025,8 @@
       <td>Require Passwords Contain a Minimum of One Special Character</td>
       <td>The macOS _MUST_ be configured to require at least one special character be used when a password is created.  Special characters are those characters that are not alphanumeric. Examples include: ~ ! @ # $ % ^ *.  This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.  NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.</td>
       <td>Configuration Profile</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt;/dev/null | /usr/bin/tail -n +2 | /usr/bin/xmllint --xpath "//string[contains(text(), \"policyAttributePassword matches '(.*[^a-zA-Z0-9].*){\")]" - 2&gt;/dev/null | /usr/bin/awk -F"{|}" '{if ($2 &gt;= 1) {print "true"} else {print "false"}}'</td>
-      <td>{'string': 'true'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt;/dev/null | /usr/bin/tail -n +2 | /usr/bin/xmllint --xpath "//string[contains(text(), \"policyAttributePassword matches '(.*[^a-zA-Z0-9].*){\")]" - 2&gt;/dev/null | /usr/bin/awk -F"{|}" '{if ($2 &gt;= 1) {print "pass"} else {print "fail"}}'</td>
+      <td>{'string': 'pass'}</td>
       <td>Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:  [source,xml] ---- &lt;key&gt;minComplexChars&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; ----</td>
       <td>IA-5(1)</td>
       <td>03.05.07</td>
@@ -4069,8 +4069,8 @@
       <td>Require Passwords Contain a Minimum of One Uppercase Character</td>
       <td>The macOS _MUST_ be configured to require at least one uppercase character be used when a password is created.  This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.  NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.  NOTE: macOS 14 supports password policy complexity with custom regex deployed with a mobileconfig file. To use a mobileconfig file use *pwpolicy_custom_regex_enforce*.</td>
       <td>Script</td>
-      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="minimumAlphaCharactersUpperCase"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 1 ) {print "yes"} else {print "no"}}'</td>
-      <td>{'string': 'yes'}</td>
+      <td>/usr/bin/pwpolicy -getaccountpolicies 2&gt; /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()="minimumAlphaCharactersUpperCase"]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 &gt;= 1 ) {print "pass"} else {print "fail"}}'</td>
+      <td>{'string': 'pass'}</td>
       <td>This setting may be enforced using local policy or by a directory service.  To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following &lt;dict&gt; within the "policyCategoryPasswordContent":  [source,xml] ---- &lt;dict&gt; &lt;key&gt;policyContent&lt;/key&gt; &lt;string&gt;policyAttributePassword matches &amp;apos;(.*[A-Z].*){1,}+&amp;apos;&lt;/string&gt; &lt;key&gt;policyIdentifier&lt;/key&gt; &lt;string&gt;Must have at least 1 uppercase letter&lt;/string&gt; &lt;key&gt;policyParameters&lt;/key&gt; &lt;dict&gt; &lt;key&gt;minimumAlphaCharactersUpperCase&lt;/key&gt; &lt;integer&gt;1&lt;/integer&gt; &lt;/dict&gt; &lt;/dict&gt; ---- After saving the file and exiting to the command prompt, run the following command to load the new policy file, substituting the path to the file in place of "$pwpolicy_file".  [source,bash] ---- /usr/bin/pwpolicy setaccountpolicies $pwpolicy_file ---- NOTE: See the password policy supplemental on more information on how to implement password policies on macOS.</td>
       <td>IA-5(1)</td>
       <td>03.05.07</td>
@@ -4243,7 +4243,7 @@
       <td>CCE-94355-5</td>
       <td>system_settings_bluetooth_sharing_disable</td>
       <td>Disable Bluetooth Sharing</td>
-      <td>Bluetooth Sharing _MUST_ be disabled.  Bluetooth Sharing allows users to wirelessly transmit files between the macOS and Bluetooth-enabled devices, including personally owned cellphones and tablets. A malicious user might introduce viruses or malware onto the system or extract sensitive files via Bluetooth Sharing. When Bluetooth Sharing is disabled, this risk is mitigated.  [NOTE] ==== The check and fix are for the currently logged in user. To get the currently logged in user, run the following. [source,bash] ---- CURRENT_USER=$( /usr/sbin/scutil &lt;&lt;&lt; "show State:/Users/ConsoleUser" | /usr/bin/awk '/Name :/ &amp;&amp; ! /loginwindow/ { print $3 }' ) ---- ====</td>
+      <td>Bluetooth Sharing _MUST_ be disabled.  Bluetooth Sharing allows users to wirelessly transmit files between the macOS and Bluetooth-enabled devices, including personally owned cellphones and tablets. A malicious user might introduce viruses or malware onto the system or extract sensitive files via Bluetooth Sharing. When Bluetooth Sharing is disabled, this risk is mitigated.  [NOTE] ==== The check and fix are for the last logged in user. To get the last logged in user, run the following. [source,bash] ---- CURRENT_USER=$( /usr/bin/defaults read /Library/Preferences/com.apple.loginwindow lastUserName ) ---- ====</td>
       <td>Script</td>
       <td>/usr/bin/sudo -u "$CURRENT_USER" /usr/bin/defaults -currentHost read com.apple.Bluetooth PrefKeyServicesEnabled</td>
       <td>{'boolean': 0}</td>
@@ -4353,7 +4353,7 @@
       <td>CCE-94524-6</td>
       <td>system_settings_external_intelligence_sign_in_disable</td>
       <td>Disable External Intelligence Integration Sign In</td>
-      <td>The ability to sign into an external intelligence systems _MUST_ be disabled unless approved by the organiztion. Disabling external intelligence integration will mitigate the risk of data being sent to unapproved third party.  The information system _MUST_ be configured to provide only essential capabilities.</td>
+      <td>The ability to sign into an external intelligence systems _MUST_ be disabled unless approved by the organization. Disabling external intelligence integration will mitigate the risk of data being sent to unapproved third party.  The information system _MUST_ be configured to provide only essential capabilities.</td>
       <td>Configuration Profile</td>
       <td>/usr/bin/osascript -l JavaScript &lt;&lt; EOS $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\ .objectForKey('allowExternalIntelligenceIntegrationsSignIn').js EOS</td>
       <td>{'string': 'false'}</td>
@@ -4375,7 +4375,7 @@
       <td>CCE-94360-5</td>
       <td>system_settings_filevault_enforce</td>
       <td>Enforce FileVault</td>
-      <td>FileVault _MUST_ be enforced.  The information system implements cryptographic mechanisms to protect the confidentiality and integrity of information stored on digital media during transport outside of controlled areas.</td>
+      <td>FileVault _MUST_ be enforced.  The information system implements cryptographic mechanisms to protect the confidentiality and integrity of information stored on digital media during transport outside of controlled areas.  NOTE: See the FileVault supplemental to implement this rule.</td>
       <td>Manual</td>
       <td>dontAllowDisable=$(/usr/bin/osascript -l JavaScript &lt;&lt; EOS $.NSUserDefaults.alloc.initWithSuiteName('com.apple.MCX')\ .objectForKey('dontAllowFDEDisable').js EOS ) fileVault=$(/usr/bin/fdesetup status | /usr/bin/grep -c "FileVault is On.") if [[ "$dontAllowDisable" == "true" ]] &amp;&amp; [[ "$fileVault" == 1 ]]; then   echo "1" else   echo "0" fi</td>
       <td>{'integer': 1}</td>
@@ -4573,7 +4573,7 @@
       <td>CCE-94369-6</td>
       <td>system_settings_hot_corners_secure</td>
       <td>Secure Hot Corners</td>
-      <td>Hot corners _MUST_ be secured.  The information system conceals, via the session lock, information previously visible on the display with a publicly viewable image. Although hot comers can be used to initiate a session lock or to launch useful applications, they can also be configured to disable an automatic session lock from initiating. Such a configuration introduces the risk that a user might forget to manually lock the screen before stepping away from the computer.</td>
+      <td>Hot corners _MUST_ be secured.  The information system conceals, via the session lock, information previously visible on the display with a publicly viewable image. Although hot comers can be used to initiate a session lock or to launch useful applications, they can also be configured to disable an automatic session lock from initiating. Such a configuration introduces the risk that a user might forget to manually lock the screen before stepping away from the computer.  [NOTE] ==== The check and fix are for the last logged in user. To get the last logged in user, run the following. [source,bash] ---- CURRENT_USER=$( /usr/bin/defaults read /Library/Preferences/com.apple.loginwindow lastUserName ) ---- ====</td>
       <td>Script</td>
       <td>bl_corner="$(/usr/bin/defaults read /Users/"$CURRENT_USER"/Library/Preferences/com.apple.dock wvous-bl-corner 2&gt;/dev/null)" tl_corner="$(/usr/bin/defaults read /Users/"$CURRENT_USER"/Library/Preferences/com.apple.dock wvous-tl-corner 2&gt;/dev/null)" tr_corner="$(/usr/bin/defaults read /Users/"$CURRENT_USER"/Library/Preferences/com.apple.dock wvous-tr-corner 2&gt;/dev/null)" br_corner="$(/usr/bin/defaults read /Users/"$CURRENT_USER"/Library/Preferences/com.apple.dock wvous-br-corner 2&gt;/dev/null)"  if [[ "$bl_corner" != "6" ]] &amp;&amp; [[ "$tl_corner" != "6" ]] &amp;&amp; [[ "$tr_corner" != "6" ]] &amp;&amp; [[ "$br_corner" != "6" ]]; then   echo "0" fi</td>
       <td>{'integer': 0}</td>
@@ -4949,7 +4949,7 @@
       <td>Disable Remote Management</td>
       <td>Remote Management _MUST_ be disabled.</td>
       <td>Script</td>
-      <td>/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c "RemoteDesktopEnabled = 0"</td>
+      <td>/usr/libexec/mdmclient QuerySecurityInfo 2&gt;/dev/null | /usr/bin/grep -c "RemoteDesktopEnabled = 0"</td>
       <td>{'integer': 1}</td>
       <td>[source,bash] ---- /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop ----</td>
       <td>CM-7 CM-7(1)</td>
@@ -5323,7 +5323,7 @@
       <td>Ensure Time Machine Volumes are Encrypted</td>
       <td>Time Machine volumes _MUST_ be encrypted.</td>
       <td>Manual</td>
-      <td>error_count=0 for tm in $(/usr/bin/tmutil destinationinfo 2&gt;/dev/null| /usr/bin/awk -F': ' '/Name/{print $2}'); do   tmMounted=$(/usr/sbin/diskutil info "${tm}" 2&gt;/dev/null | /usr/bin/awk '/Mounted/{print $2}')   tmEncrypted=$(/usr/sbin/diskutil info "${tm}" 2&gt;/dev/null | /usr/bin/awk '/FileVault/{print $2}')   if [[ "$tmMounted" = "Yes" &amp;&amp; "$tmEncrypted" = "No" ]]; then       ((error_count++))   fi done echo "$error_count"</td>
+      <td>/usr/bin/sudo /usr/bin/defaults read /Library/Preferences/com.apple.TimeMachine.plist | grep -c NotEncrypted</td>
       <td>{'integer': 0}</td>
       <td>. Go to System Settings -&gt; Time Machine . Click *Select Disk* . Select existing Backup Disk under *Available Disks* . Click *Encrypt Backups* . Click *Use Disk*</td>
       <td>NaN</td>
@@ -5761,7 +5761,7 @@
       <td>CCE-94209-4</td>
       <td>os_implement_cryptography</td>
       <td>Configure the System to Implement Approved Cryptography to Protect Information</td>
-      <td>The information system _IS_ configured to implement approved cryptography to protect information.  Use of weak or untested encryption algorithms undermines the purposes of utilizing encryption to protect data. The operating system must implement cryptographic modules that adhere to the higher standards that have been tested, validated, and approved by the federal government.  Apple is committed to the FIPS validation process and historically has always submitted and validated the cryptographic modules in macOS. macOS Sequoia will be submitted for FIPS validation.  link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]  link:https://support.apple.com/en-us/HT201159[]</td>
+      <td>The information system _IS_ configured to implement approved cryptography to protect information.  Use of weak or untested encryption algorithms undermines the purposes of utilizing encryption to protect data. The operating system must implement cryptographic modules that adhere to the higher standards that have been tested, validated, and approved by the federal government.  Apple is committed to the FIPS validation process and historically has always submitted and validated the cryptographic modules in macOS. macOS Sequoia will be submitted for FIPS validation.  link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]  link:https://support.apple.com/guide/sccc/welcome/web[]</td>
       <td>The control cannot be configured out of compliance.</td>
       <td>The technology supports this requirement and cannot be configured to be out of compliance. The technology inherently meets this requirement using FIPS Validated Cryptographic Modules.</td>
       <td>NaN</td>
@@ -6267,7 +6267,7 @@
       <td>CCE-94278-9</td>
       <td>os_required_crypto_module</td>
       <td>Ensure all Federal Laws, Executive Orders, Directives, Policies, Regulations, Standards, and Guidance for Authentication to a Cryptographic Module are Met</td>
-      <td>The inherent configuration of the macOS _IS_ in compliance by implementing mechanisms for authentication to a cryptographic module that meet the requirements of all applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance for such authentication  macOS contains many open source projects that may use their own cryptographic libraries typically for the purposes of maintaining platform independence. These services are not covered by the Apple FIPS Validation of the CoreCrypto and CoreCrypto Kernel modules.  Apple is committed to the FIPS validation process and historically has always submitted and validated the cryptographic modules in macOS. macOS Sequoia will be submitted for FIPS validation.  link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]  link:https://support.apple.com/en-us/HT201159[]</td>
+      <td>The inherent configuration of the macOS _IS_ in compliance by implementing mechanisms for authentication to a cryptographic module that meet the requirements of all applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance for such authentication  macOS contains many open source projects that may use their own cryptographic libraries typically for the purposes of maintaining platform independence. These services are not covered by the Apple FIPS Validation of the CoreCrypto and CoreCrypto Kernel modules.  Apple is committed to the FIPS validation process and historically has always submitted and validated the cryptographic modules in macOS. macOS Sequoia will be submitted for FIPS validation.  link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]  link:https://support.apple.com/guide/sccc/welcome/web[]</td>
       <td>The control cannot be configured out of compliance.</td>
       <td>The technology supports this requirement and cannot be configured to be out of compliance. The technology inherently meets this requirement.</td>
       <td>NaN</td>

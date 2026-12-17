@@ -1504,7 +1504,7 @@ When Authenticated Root is enabled the macOS is booted from a signed volume that
 NOTE: Authenticated Root is enabled by default on macOS systems.
 
 WARNING: If more than one partition with macOS is detected, the csrutil command will hang awaiting input.
-",Script,"/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c ""AuthenticatedRootVolumeEnabled = 1;""
+",Script,"/usr/libexec/mdmclient QuerySecurityInfo 2>/dev/null | /usr/bin/grep -c ""AuthenticatedRootVolumeEnabled = 1;""
 ",{'integer': 1},"[source,bash]
 ----
 /usr/bin/csrutil authenticated-root enable
@@ -1942,8 +1942,8 @@ If the installed components of the ESS solution are not at the DoD approved mini
 ",,,SRG-OS-000191-GPOS-00080,,,,,,,CCI-001233,medium,
 CCE-94188-0,os_external_storage_access_defined,Access to External Storage Must Be Defined,"Access to external storage _MUST_ be managed. 
 
-NOTE: Apple's built in method using declative device management method only allows you to set external storage manament to Allowed, ReadOnly, and Disallowed.",Manual,"/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq '.Restrictions | .ExternalStorage'
-",{'string': 'Allowed'},"This is implemented by a Declarative Device Management.
+NOTE: Apple's built in method using declative device management method only allows you to set external storage manament to Allowed, ReadOnly, and Disallowed.",Manual,"/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq --raw-output '.Restrictions.ExternalStorage'
+",{'string': 'Allowed'},"This is implemented by Declarative Device Management (DDM).
 ",MP-7,03.08.07,,,,,,"MP.L2-3.8.7
 MP.L2-3.8.8",,,,
 CCE-94189-8,os_facetime_app_disable,Disable FaceTime.app,"The macOS built-in FaceTime.app _MUST_ be disabled.
@@ -2226,7 +2226,9 @@ unset IFS
 ----
 ",AC-6,03.01.05,"SRG-OS-000480-GPOS-00230
 SRG-OS-000480-GPOS-00228",,APPL-15-002068,5.1.1 (level 1),3.3,"AC.L1-3.1.1
-AC.L2-3.1.5",,CCI-000366,medium,
+AC.L1-3.1.2
+AC.L2-3.1.5
+AC.L2-3.1.6",,CCI-000366,medium,
 CCE-94205-2,os_httpd_disable,Disable the Built-in Web Server,"The built-in web server is a non-essential service built into macOS and _MUST_ be disabled.
 
 NOTE: The built in web server service is disabled at startup by default macOS.
@@ -2289,7 +2291,7 @@ NOTE: If there are multiple configuration files in /etc/asl that are set to proc
 ","AU-11
 AU-4",03.03.03,SRG-OS-000341-GPOS-00132,,APPL-15-004050,3.3 (level 1),"8.1
 8.3",AU.L2-3.3.1,,CCI-001849,medium,
-CCE-94213-6,os_iphone_mirroring_disable,Disable iPhone Mirroring,iPhone Mirroing _MUST_ be disabled to prevent file transfers to or from unauthorized devices. Disabling iPhone Mirroring also prevents potentially unauthorized applications from appearing as if they are installed on the Mac.,Manual,"/usr/bin/osascript -l JavaScript << EOS
+CCE-94213-6,os_iphone_mirroring_disable,Disable iPhone Mirroring,iPhone Mirroing _MUST_ be disabled to prevent file transfers to or from unauthorized devices. Disabling iPhone Mirroring also prevents potentially unauthorized applications from appearing as if they are installed on the Mac.,Configuration Profile,"/usr/bin/osascript -l JavaScript << EOS
 $.NSUserDefaults.alloc.initWithSuiteName('com.apple.applicationaccess')\
 .objectForKey('allowiPhoneMirroring').js
 EOS
@@ -2523,8 +2525,8 @@ CCE-94231-8,os_mobile_file_integrity_enable,Enable Apple Mobile File Integrity,M
 2.6",,,,,
 CCE-94232-6,os_network_storage_restriction,Network Storage Must Be Restricted,"Network Storage _MUST_ be restricted. 
 
-NOTE: Apple's built in method using declative device management method only allows you to set network storage manament to Allowed, ReadOnly, and Disallowed.",Manual,"/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq '.Restrictions | .ExternalStorage'
-",{'string': 'Allowed'},"This is implemented by a Declarative Device Management.
+NOTE: Apple's built in method using declative device management method only allows you to set network storage manament to Allowed, ReadOnly, and Disallowed.",Manual,"/usr/bin/plutil -convert json /var/db/ManagedConfigurationFiles/DiskManagement/DiskManagement_Settings.plist -o - | /usr/bin/jq --raw-output '.Restrictions.NetworkStorage'
+",{'string': 'Allowed'},"This is implemented by Declarative Device Management (DDM).
 ",AC-20(4),,,,,,,,,,,
 CCE-94233-4,os_newsyslog_files_owner_group_configure,Configure System Log Files Owned by Root and Group to Wheel,"The system log files _MUST_ be owned by root.
 
@@ -2926,7 +2928,7 @@ CCE-94274-8,os_recovery_lock_enable,Enable Recovery Lock,"A recovery lock passwo
 Single user mode, recovery mode, the Startup Manager, and several other tools are available on macOS by holding down specific key combinations during startup. Setting a recovery lock restricts access to these tools.
 
 IMPORTANT: Recovery lock passwords are not supported on Intel devices. This rule is only applicable to Apple Silicon devices.
-",Manual,"/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c ""IsRecoveryLockEnabled = 1""
+",Manual,"/usr/libexec/mdmclient QuerySecurityInfo 2>/dev/null | /usr/bin/grep -c ""IsRecoveryLockEnabled = 1""
 ",{'integer': 1},"NOTE: The SetRecoveryLock command can be used to set a Recovery Lock password and must be from your MDM.
 ",AC-6,03.01.05,SRG-OS-000480-GPOS-00227,,APPL-15-005120,,,"AC.L1-3.1.1
 AC.L2-3.1.5",,CCI-000366,medium,
@@ -3108,13 +3110,13 @@ EOS
 <integer>1200</integer>
 ----
 
-",,,,,,,4.3,AC.L2-3.1.10,,CCI-000057,medium,
+",,,,,,,4.3,,,CCI-000057,medium,
 CCE-94288-8,os_secure_boot_verify,Ensure Secure Boot Level Set to Full,"The Secure Boot security setting _MUST_ be set to full.
 
 Full security is the default Secure Boot setting in macOS. During startup, when Secure Boot is set to full security, the Mac will verify the integrity of the operating system before allowing the operating system to boot.
 
 NOTE: This will only return a proper result on a T2 or Apple Silicon Macs.
-",Manual,"/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c ""SecureBootLevel = full""
+",Manual,"/usr/libexec/mdmclient QuerySecurityInfo 2>/dev/null | /usr/bin/grep -c ""SecureBootLevel = full""
 ",{'integer': 1},"NOTE: Boot into Recovery Mode and enable Full Secure Boot
 ","SI-7
 SI-7(1)
@@ -3168,7 +3170,7 @@ NOTE: SIP is enabled by default in macOS.
 ----
 /usr/bin/csrutil enable
 ----
-NOTE: To reenable ""System Integrity Protection"", boot the affected system into ""Recovery"" mode, launch ""Terminal"" from the ""Utilities"" menu, and run the command.
+NOTE: To re-enable ""System Integrity Protection"", boot the affected system into ""Recovery"" mode, launch ""Terminal"" from the ""Utilities"" menu, and run the command.
 ","AC-3
 AU-9
 AU-9(3)
@@ -3677,7 +3679,7 @@ done
 ",SC-10,03.13.09,SRG-OS-000163-GPOS-00072,,APPL-15-000053,,,SC.L2-3.13.9,,CCI-001133,medium,
 CCE-94589-9,os_sshd_per_source_penalties_configure,Configure SSHD PerSourcePenalties,"If SSHD is enabled then it _MUST_ be configured with the Per Source Penalties configured.
 
-Per Source Penalities controls penalties for various conditions that may represent attacks on sshd.
+Per Source Penalties controls penalties for various conditions that may represent attacks on sshd.
 
 Penalties are enabled by default.
 
@@ -3895,14 +3897,30 @@ CCE-94322-5,os_unlock_active_user_session_disable,Disable Login to Other User's 
 
 macOS has a privilege that can be granted to any user that will allow that user to unlock active user's sessions. Disabling the admins and/or user's ability to log into another user's active and locked session prevents unauthorized persons from viewing potentially sensitive and/or personal information.
 
-NOTE: Configuring this setting will change the user experience and disable TouchID from unlocking the screensaver. To restore the user experience and allow TouchID to unlock the screensaver, you can run `/usr/bin/sudo /usr/bin/defaults write /Library/Preferences/com.apple.loginwindow screenUnlockMode -int 1`. This setting can also be deployed with a configuration profile.
+NOTE: Configuring this setting will change the user experience and disable TouchID from unlocking the screensaver. A configuration profile will be generated to include the setting that restores the expected behavior. You can also apply the settings using `/usr/bin/sudo /usr/bin/defaults write /Library/Preferences/com.apple.loginwindow screenUnlockMode -int 1`.
 
 WARNING: This rule may cause issues when platformSSO is configured. 
-",Script,"/usr/bin/security authorizationdb read system.login.screensaver 2>&1 | /usr/bin/grep -c '<string>authenticate-session-owner</string>'
-",{'integer': 1},"[source,bash]
+",Script,"RESULT=""FAIL""
+SS_RULE=$(/usr/bin/security -q authorizationdb read system.login.screensaver  2>&1 | /usr/bin/xmllint --xpath ""//dict/key[.='rule']/following-sibling::array[1]/string/text()"" -)
+
+if [[ ""${SS_RULE}"" == ""authenticate-session-owner"" ]]; then
+    RESULT=""PASS""
+else
+    PSSO_CHECK=$(/usr/bin/security -q authorizationdb read ""$SS_RULE""  2>&1 | /usr/bin/xmllint --xpath '//key[.=""rule""]/following-sibling::array[1]/string/text()' -)
+    if /usr/bin/grep -Fxq ""authenticate-session-owner"" <<<""$PSSO_CHECK""; then
+        RESULT=""PASS""
+    fi
+fi
+
+echo $RESULT
+",{'string': 'PASS'},"Create a configuration profile containing the following keys in the (com.apple.loginwindow) payload type:
+
+[source,xml]
 ----
-/usr/bin/security authorizationdb write system.login.screensaver ""authenticate-session-owner""
+<key>screenUnlockMode</key>
+<integer>1</integer>
 ----
+
 ","IA-2
 IA-2(5)",03.05.01,"SRG-OS-000109-GPOS-00056
 SRG-OS-000104-GPOS-00051",,APPL-15-000090,5.7 (level 1),4.3,"IA.L1-3.5.1
@@ -3964,11 +3982,11 @@ AC-17","03.01.02
 CCE-94326-6,os_world_writable_library_folder_configure,Ensure No World Writable Files Exist in the Library Folder,"Folders in /System/Volumes/Data/Library _MUST_ not be world-writable.
 
 NOTE: Some vendors are known to create world-writable folders to the System Library folder. You may need to add more exclusions to this check and fix to match your environment.
-",Script,"/usr/bin/find /System/Volumes/Data/Library -type d -perm -2 -ls 2>&1 | /usr/bin/grep -v Caches | /usr/bin/grep -v /Preferences/Audio/Data | /usr/bin/wc -l | /usr/bin/xargs
+",Script,"/usr/bin/find /Library -type d -perm -002 ! -perm -1000 ! -xattrname com.apple.rootless 2>/dev/null | /usr/bin/wc -l | /usr/bin/xargs
 ",{'integer': 0},"[source,bash]
 ----
 IFS=$'\n'
-for libPermissions in $( /usr/bin/find /System/Volumes/Data/Library -type d -perm -2 2>&1 | /usr/bin/grep -v Caches | /usr/bin/grep -v /Preferences/Audio/Data ); do
+for libPermissions in $(/usr/bin/find /Library -type d -perm -002 ! -perm -1000 ! -xattrname com.apple.rootless 2>/dev/null); do
   /bin/chmod -R o-w ""$libPermissions""
 done
 ----
@@ -4040,8 +4058,8 @@ CCI-003628",medium,
 CCE-94331-6,pwpolicy_account_lockout_enforce,Limit Consecutive Failed Login Attempts to 3,"The macOS _MUST_ be configured to limit the number of failed login attempts to a maximum of 3. When the maximum number of failed attempts is reached, the account _MUST_ be locked for a period of time after.
 
 This rule protects against malicious users attempting to gain access to the system via brute-force hacking methods.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMaximumFailedAuthentications""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 <= 3) {print ""yes""} else {print ""no""}}' | /usr/bin/uniq
-",{'string': 'yes'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMaximumFailedAuthentications""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 <= 3) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -4055,8 +4073,8 @@ CCI-002238",medium,
 CCE-94332-4,pwpolicy_account_lockout_timeout_enforce,Set Account Lockout Time to 15 Minutes,"The macOS _MUST_ be configured to enforce a lockout time period of at least 15 minutes when the maximum number of failed logon attempts is reached.
 
 This rule protects against malicious users attempting to gain access to the system via brute-force hacking methods.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""autoEnableInSeconds""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1/60 >= 15 ) {print ""yes""} else {print ""no""}}' | /usr/bin/uniq
-",{'string': 'yes'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""autoEnableInSeconds""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1/60 >= 15 ) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -4121,13 +4139,13 @@ CCI-004064
 CCI-004065",medium,
 CCE-94337-3,pwpolicy_history_enforce,Prohibit Password Reuse for a Minimum of 5 Generations,"The macOS _MUST_ be configured to enforce a password history of at least 5 previous passwords when a password is created.
 
-This rule ensures that users are  not allowed to re-use a password that was used in any of the 5 previous password generations.
+This rule ensures that users are  not allowed to reuse a password that was used in any of the 5 previous password generations.
 
 Limiting password reuse protects against malicious users attempting to gain access to the system via brute-force hacking methods.
 
 NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributePasswordHistoryDepth""]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 >= 5 ) {print ""yes""} else {print ""no""}}' | /usr/bin/uniq
-",{'string': 'yes'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributePasswordHistoryDepth""]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 >= 5 ) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -4146,8 +4164,8 @@ This rule enforces password complexity by requiring users to set passwords that 
 NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
 
 NOTE: macOS 14 supports password policy complexity with custom regex deployed with a mobileconfig file. To use a mobileconfig file use *pwpolicy_custom_regex_enforce*.
-",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersLowerCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""yes""} else {print ""no""}}'
-",{'string': 'yes'},"This setting may be enforced using local policy or by a directory service.
+",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersLowerCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"This setting may be enforced using local policy or by a directory service.
 
 To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following <dict> within the ""policyCategoryPasswordContent"":
 
@@ -4180,8 +4198,8 @@ CCE-94339-9,pwpolicy_max_lifetime_enforce,Restrict Maximum Password Lifetime to 
 This rule ensures that users are forced to change their passwords frequently enough to prevent malicious users from gaining and maintaining access to the system.
 
 NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeExpiresEveryNDays""]/following-sibling::*[1]/text()' -
-",{'integer': 60},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeExpiresEveryNDays""]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 <= 60 ) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -4198,8 +4216,8 @@ CCE-94340-7,pwpolicy_minimum_length_enforce,Require a Minimum Password Length of
 This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.
 
 NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath 'boolean(//*[contains(text(),""policyAttributePassword matches '\''.{15,}'\''"")])' -
-",{'string': 'true'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2>/dev/null | tail +2 | grep -oE ""policyAttributePassword matches '.\{[0-9]+,"" | awk -F'[{,]' -v ODV=15 '{if ($2 > max) max=$2} END {print (max >= ODV) ? ""pass"" : ""fail""}'
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -4216,8 +4234,8 @@ CCE-94341-5,pwpolicy_minimum_lifetime_enforce,Set Minimum Password Lifetime to 2
 This rule discourages users from cycling through their previous passwords to get back to a preferred one.
 
 NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
-",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMinimumLifetimeHours""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 24 ) {print ""yes""} else {print ""no""}}'
-",{'string': 'yes'},"This setting may be enforced using local policy or by a directory service.
+",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMinimumLifetimeHours""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 24 ) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"This setting may be enforced using local policy or by a directory service.
 
 To set local policy to require a minimum password lifetime, edit the current password policy to contain the following <dict> within the ""policyCategoryPasswordContent"":
 
@@ -4271,8 +4289,8 @@ Special characters are those characters that are not alphanumeric. Examples incl
 This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.
 
 NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2>/dev/null | /usr/bin/tail -n +2 | /usr/bin/xmllint --xpath ""//string[contains(text(), \""policyAttributePassword matches '(.*[^a-zA-Z0-9].*){\"")]"" - 2>/dev/null | /usr/bin/awk -F""{|}"" '{if ($2 >= 1) {print ""true""} else {print ""false""}}'
-",{'string': 'true'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2>/dev/null | /usr/bin/tail -n +2 | /usr/bin/xmllint --xpath ""//string[contains(text(), \""policyAttributePassword matches '(.*[^a-zA-Z0-9].*){\"")]"" - 2>/dev/null | /usr/bin/awk -F""{|}"" '{if ($2 >= 1) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -4345,8 +4363,8 @@ This rule enforces password complexity by requiring users to set passwords that 
 NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
 
 NOTE: macOS 14 supports password policy complexity with custom regex deployed with a mobileconfig file. To use a mobileconfig file use *pwpolicy_custom_regex_enforce*. 
-",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersUpperCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""yes""} else {print ""no""}}'
-",{'string': 'yes'},"This setting may be enforced using local policy or by a directory service.
+",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersUpperCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"This setting may be enforced using local policy or by a directory service.
 
 To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following <dict> within the ""policyCategoryPasswordContent"":
 
@@ -4525,10 +4543,10 @@ Bluetooth Sharing allows users to wirelessly transmit files between the macOS an
 
 [NOTE]
 ====
-The check and fix are for the currently logged in user. To get the currently logged in user, run the following.
+The check and fix are for the last logged in user. To get the last logged in user, run the following.
 [source,bash]
 ----
-CURRENT_USER=$( /usr/sbin/scutil <<< ""show State:/Users/ConsoleUser"" | /usr/bin/awk '/Name :/ && ! /loginwindow/ { print $3 }' )
+CURRENT_USER=$( /usr/bin/defaults read /Library/Preferences/com.apple.loginwindow lastUserName )
 ----
 ====
 ",Script,"/usr/bin/sudo -u ""$CURRENT_USER"" /usr/bin/defaults -currentHost read com.apple.Bluetooth PrefKeyServicesEnabled
@@ -4641,7 +4659,7 @@ CM-7(1)","03.01.20
 15.3","AC.L1-3.1.20
 CM.L2-3.4.6
 CM.L2-3.4.7",,CCI-000381,medium,
-CCE-94524-6,system_settings_external_intelligence_sign_in_disable,Disable External Intelligence Integration Sign In,"The ability to sign into an external intelligence systems _MUST_ be disabled unless approved by the organiztion. Disabling external intelligence integration will mitigate the risk of data being sent to unapproved third party.
+CCE-94524-6,system_settings_external_intelligence_sign_in_disable,Disable External Intelligence Integration Sign In,"The ability to sign into an external intelligence systems _MUST_ be disabled unless approved by the organization. Disabling external intelligence integration will mitigate the risk of data being sent to unapproved third party.
 
 The information system _MUST_ be configured to provide only essential capabilities.
 ",Configuration Profile,"/usr/bin/osascript -l JavaScript << EOS
@@ -4667,6 +4685,8 @@ CM.L2-3.4.7",,CCI-000381,medium,
 CCE-94360-5,system_settings_filevault_enforce,Enforce FileVault,"FileVault _MUST_ be enforced.
 
 The information system implements cryptographic mechanisms to protect the confidentiality and integrity of information stored on digital media during transport outside of controlled areas.
+
+NOTE: See the FileVault supplemental to implement this rule.
 ",Manual,"dontAllowDisable=$(/usr/bin/osascript -l JavaScript << EOS
 $.NSUserDefaults.alloc.initWithSuiteName('com.apple.MCX')\
 .objectForKey('dontAllowFDEDisable').js
@@ -4911,6 +4931,15 @@ Create a configuration profile containing the following keys in the (com.apple.d
 CCE-94369-6,system_settings_hot_corners_secure,Secure Hot Corners,"Hot corners _MUST_ be secured.
 
 The information system conceals, via the session lock, information previously visible on the display with a publicly viewable image. Although hot comers can be used to initiate a session lock or to launch useful applications, they can also be configured to disable an automatic session lock from initiating. Such a configuration introduces the risk that a user might forget to manually lock the screen before stepping away from the computer.
+
+[NOTE]
+====
+The check and fix are for the last logged in user. To get the last logged in user, run the following.
+[source,bash]
+----
+CURRENT_USER=$( /usr/bin/defaults read /Library/Preferences/com.apple.loginwindow lastUserName )
+----
+====
 ",Script,"bl_corner=""$(/usr/bin/defaults read /Users/""$CURRENT_USER""/Library/Preferences/com.apple.dock wvous-bl-corner 2>/dev/null)""
 tl_corner=""$(/usr/bin/defaults read /Users/""$CURRENT_USER""/Library/Preferences/com.apple.dock wvous-tl-corner 2>/dev/null)""
 tr_corner=""$(/usr/bin/defaults read /Users/""$CURRENT_USER""/Library/Preferences/com.apple.dock wvous-tr-corner 2>/dev/null)""
@@ -5223,7 +5252,7 @@ SRG-OS-000096-GPOS-00050",,APPL-15-002022,2.3.3.6 (level 1),"4.1
 4.8",AC.L1-3.1.1,,"CCI-000213
 CCI-000382",medium,
 CCE-94386-0,system_settings_remote_management_disable,Disable Remote Management,"Remote Management _MUST_ be disabled.
-",Script,"/usr/libexec/mdmclient QuerySecurityInfo | /usr/bin/grep -c ""RemoteDesktopEnabled = 0""
+",Script,"/usr/libexec/mdmclient QuerySecurityInfo 2>/dev/null | /usr/bin/grep -c ""RemoteDesktopEnabled = 0""
 ",{'integer': 1},"[source,bash]
 ----
 /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -deactivate -stop
@@ -5568,15 +5597,7 @@ EOS
 
 ",,,,,,2.3.4.1 (level 2),11.2,,,,,
 CCE-94403-3,system_settings_time_machine_encrypted_configure,Ensure Time Machine Volumes are Encrypted,"Time Machine volumes _MUST_ be encrypted.
-",Manual,"error_count=0
-for tm in $(/usr/bin/tmutil destinationinfo 2>/dev/null| /usr/bin/awk -F': ' '/Name/{print $2}'); do
-  tmMounted=$(/usr/sbin/diskutil info ""${tm}"" 2>/dev/null | /usr/bin/awk '/Mounted/{print $2}')
-  tmEncrypted=$(/usr/sbin/diskutil info ""${tm}"" 2>/dev/null | /usr/bin/awk '/FileVault/{print $2}')
-  if [[ ""$tmMounted"" = ""Yes"" && ""$tmEncrypted"" = ""No"" ]]; then
-      ((error_count++))
-  fi
-done
-echo ""$error_count""
+",Manual,"/usr/bin/sudo /usr/bin/defaults read /Library/Preferences/com.apple.TimeMachine.plist | grep -c NotEncrypted
 ",{'integer': 0},". Go to System Settings -> Time Machine
 . Click *Select Disk*
 . Select existing Backup Disk under *Available Disks*
@@ -5871,7 +5892,7 @@ Apple is committed to the FIPS validation process and historically has always su
 
 link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]
 
-link:https://support.apple.com/en-us/HT201159[]
+link:https://support.apple.com/guide/sccc/welcome/web[]
 ",The control cannot be configured out of compliance.,"The technology supports this requirement and cannot be configured to be out of compliance. The technology inherently meets this requirement using FIPS Validated Cryptographic Modules.
 ",,"The technology inherently meets this requirement. No fix is required.
 ",SC-13,03.13.11,"SRG-OS-000478-GPOS-00223
@@ -6064,7 +6085,7 @@ Apple is committed to the FIPS validation process and historically has always su
 
 link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]
 
-link:https://support.apple.com/en-us/HT201159[]
+link:https://support.apple.com/guide/sccc/welcome/web[]
 ",The control cannot be configured out of compliance.,"The technology supports this requirement and cannot be configured to be out of compliance. The technology inherently meets this requirement.
 ",,"The technology inherently meets this requirement. No fix is required.
 ",IA-7,,"SRG-OS-000033-GPOS-00014

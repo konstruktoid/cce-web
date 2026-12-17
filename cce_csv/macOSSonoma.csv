@@ -2988,7 +2988,7 @@ NOTE: SIP is enabled by default in macOS.
 ----
 /usr/bin/csrutil enable
 ----
-NOTE: To reenable ""System Integrity Protection"", boot the affected system into ""Recovery"" mode, launch ""Terminal"" from the ""Utilities"" menu, and run the command.
+NOTE: To re-enable ""System Integrity Protection"", boot the affected system into ""Recovery"" mode, launch ""Terminal"" from the ""Utilities"" menu, and run the command.
 ","AC-3
 AU-9
 AU-9(3)
@@ -3701,8 +3701,8 @@ NOTE: See the password policy supplemental on more information on how to impleme
 CCE-92927-3,pwpolicy_account_lockout_enforce,Limit Consecutive Failed Login Attempts to 3,"The macOS _MUST_ be configured to limit the number of failed login attempts to a maximum of 3. When the maximum number of failed attempts is reached, the account _MUST_ be locked for a period of time after.
 
 This rule protects against malicious users attempting to gain access to the system via brute-force hacking methods.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMaximumFailedAuthentications""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 <= 3) {print ""yes""} else {print ""no""}}' | /usr/bin/uniq
-",{'string': 'yes'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMaximumFailedAuthentications""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 <= 3) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -3716,8 +3716,8 @@ CCI-002238",medium,
 CCE-92928-1,pwpolicy_account_lockout_timeout_enforce,Set Account Lockout Time to 15 Minutes,"The macOS _MUST_ be configured to enforce a lockout time period of at least 15 minutes when the maximum number of failed logon attempts is reached.
 
 This rule protects against malicious users attempting to gain access to the system via brute-force hacking methods.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""autoEnableInSeconds""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1/60 >= 15 ) {print ""yes""} else {print ""no""}}' | /usr/bin/uniq
-",{'string': 'yes'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""autoEnableInSeconds""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1/60 >= 15 ) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -3776,13 +3776,13 @@ IA.L2-3.5.9",,"CCI-000192
 CCI-000193",medium,
 CCE-92932-3,pwpolicy_history_enforce,Prohibit Password Reuse for a Minimum of 5 Generations,"The macOS _MUST_ be configured to enforce a password history of at least 5 previous passwords when a password is created.
 
-This rule ensures that users are  not allowed to re-use a password that was used in any of the 5 previous password generations.
+This rule ensures that users are  not allowed to reuse a password that was used in any of the 5 previous password generations.
 
 Limiting password reuse protects against malicious users attempting to gain access to the system via brute-force hacking methods.
 
 NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributePasswordHistoryDepth""]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 >= 5 ) {print ""yes""} else {print ""no""}}' | /usr/bin/uniq
-",{'string': 'yes'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributePasswordHistoryDepth""]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 >= 5 ) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -3797,11 +3797,11 @@ CCE-92933-1,pwpolicy_lower_case_character_enforce,Require Passwords Contain a Mi
 
 This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.
 
-NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
+NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
 
 NOTE: macOS 14 supports password policy complexity with custom regex deployed with a mobileconfig file. To use a mobileconfig file use *pwpolicy_custom_regex_enforce*.
-",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersLowerCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""yes""} else {print ""no""}}'
-",{'string': 'yes'},"This setting may be enforced using local policy or by a directory service.
+",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersLowerCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"This setting may be enforced using local policy or by a directory service.
 
 To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following <dict> within the ""policyCategoryPasswordContent"":
 
@@ -3833,11 +3833,9 @@ CCE-92935-6,pwpolicy_max_lifetime_enforce,Restrict Maximum Password Lifetime to 
 
 This rule ensures that users are forced to change their passwords frequently enough to prevent malicious users from gaining and maintaining access to the system.
 
-NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
-
-NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require use of special characters or regular rotation.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeExpiresEveryNDays""]/following-sibling::*[1]/text()' -
-",{'integer': 60},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeExpiresEveryNDays""]/following-sibling::*[1]/text()' - | /usr/bin/awk '{ if ($1 <= 60 ) {print ""pass""} else {print ""fail""}}' | /usr/bin/uniq
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -3851,9 +3849,9 @@ CCE-92936-4,pwpolicy_minimum_length_enforce,Require a Minimum Password Length of
 
 This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.
 
-NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath 'boolean(//*[contains(text(),""policyAttributePassword matches '\''.{15,}'\''"")])' -
-",{'string': 'true'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2>/dev/null | tail +2 | grep -oE ""policyAttributePassword matches '.\{[0-9]+,"" | awk -F'[{,]' -v ODV=15 '{if ($2 > max) max=$2} END {print (max >= ODV) ? ""pass"" : ""fail""}'
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -3868,9 +3866,9 @@ CCE-92937-2,pwpolicy_minimum_lifetime_enforce,Set Minimum Password Lifetime to 2
 
 This rule discourages users from cycling through their previous passwords to get back to a preferred one.
 
-NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
-",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMinimumLifetimeHours""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 24 ) {print ""yes""} else {print ""no""}}'
-",{'string': 'yes'},"This setting may be enforced using local policy or by a directory service.
+NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
+",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""policyAttributeMinimumLifetimeHours""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 24 ) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"This setting may be enforced using local policy or by a directory service.
 
 To set local policy to require a minimum password lifetime, edit the current password policy to contain the following <dict> within the ""policyCategoryPasswordContent"":
 
@@ -3920,11 +3918,9 @@ Special characters are those characters that are not alphanumeric. Examples incl
 
 This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.
 
-NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
-
-NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require use of special characters or regular rotation.
-",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2>/dev/null | /usr/bin/tail -n +2 | /usr/bin/xmllint --xpath ""//string[contains(text(), \""policyAttributePassword matches '(.*[^a-zA-Z0-9].*){\"")]"" - 2>/dev/null | /usr/bin/awk -F""{|}"" '{if ($2 >= 1) {print ""true""} else {print ""false""}}'
-",{'string': 'true'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
+NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
+",Configuration Profile,"/usr/bin/pwpolicy -getaccountpolicies 2>/dev/null | /usr/bin/tail -n +2 | /usr/bin/xmllint --xpath ""//string[contains(text(), \""policyAttributePassword matches '(.*[^a-zA-Z0-9].*){\"")]"" - 2>/dev/null | /usr/bin/awk -F""{|}"" '{if ($2 >= 1) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"Create a configuration profile containing the following keys in the (com.apple.mobiledevice.passwordpolicy) payload type:
 
 [source,xml]
 ----
@@ -3993,11 +3989,11 @@ CCE-92943-0,pwpolicy_upper_case_character_enforce,Require Passwords Contain a Mi
 
 This rule enforces password complexity by requiring users to set passwords that are less vulnerable to malicious users.
 
-NOTE: The guidance for password based authentication in NIST 800-53 (Rev 5) and NIST 800-63B state that complexity rules should be organizationally defined. The values defined are based off of common complexity values. But your organization may define its own password complexity rules.
+NOTE: To comply with Executive Order 14028, “Improving the Nation's Cybersecurity”, OMB M-22-09, “Moving the U.S. Government Toward Zero Trust Cybersecurity Principles”, and NIST SP-800-63b, “Digital Identity Guidelines: Authentication and Lifecycle Management” federal, military, and intelligence communities must adopt the following configuration settings. Password policies must not require the use of complexity policies such as upper characters, lower characters, or special characters. Password policies must also not require the use of regular rotation. Password policies should define a minimum length. Multifactor authentication should be used where ever possible.
 
 NOTE: macOS 14 supports password policy complexity with custom regex deployed with a mobileconfig file. To use a mobileconfig file use *pwpolicy_custom_regex_enforce*. 
-",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersUpperCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""yes""} else {print ""no""}}'
-",{'string': 'yes'},"This setting may be enforced using local policy or by a directory service.
+",Script,"/usr/bin/pwpolicy -getaccountpolicies 2> /dev/null | /usr/bin/tail +2 | /usr/bin/xmllint --xpath '//dict/key[text()=""minimumAlphaCharactersUpperCase""]/following-sibling::integer[1]/text()' - | /usr/bin/awk '{ if ($1 >= 1 ) {print ""pass""} else {print ""fail""}}'
+",{'string': 'pass'},"This setting may be enforced using local policy or by a directory service.
 
 To set local policy to require at least 1 lowercase letter, edit the current password policy to contain the following <dict> within the ""policyCategoryPasswordContent"":
 
@@ -4189,7 +4185,7 @@ CURRENT_USER=$( /usr/sbin/scutil <<< ""show State:/Users/ConsoleUser"" | /usr/bi
 AC-18(4)
 CM-7
 CM-7(1)",03.04.06,"SRG-OS-000080-GPOS-00048
-SRG-OS-000095-GPOS-00049",,APPL-14-002110,2.3.3.11 (level 1),"3.3
+SRG-OS-000095-GPOS-00049",,APPL-14-002110,2.3.3.10 (level 1),"3.3
 4.1","AC.L1-3.1.1
 CM.L2-3.4.6
 CM.L2-3.4.7",,"CCI-000213
@@ -4210,7 +4206,7 @@ EOS
 ----
 
 ","CM-7
-CM-7(1)",03.04.06,SRG-OS-000095-GPOS-00049,,APPL-14-002140,2.3.3.9 (level 2),4.8,"CM.L2-3.4.6
+CM-7(1)",03.04.06,SRG-OS-000095-GPOS-00049,,APPL-14-002140,2.3.3.8 (level 2),4.8,"CM.L2-3.4.6
 CM.L2-3.4.7",,CCI-000381,medium,
 CCE-92955-4,system_settings_critical_update_install_enforce,Enforce Critical Security Updates to be Installed,"Ensure that security updates are installed as soon as they are available from Apple.
 ",Configuration Profile,"/usr/bin/osascript -l JavaScript << EOS
@@ -4270,6 +4266,8 @@ CCI-001314",medium,
 CCE-92957-0,system_settings_filevault_enforce,Enforce FileVault,"FileVault _MUST_ be enforced.
 
 The information system implements cryptographic mechanisms to protect the confidentiality and integrity of information stored on digital media during transport outside of controlled areas.
+
+NOTE: See the FileVault supplemental to implement this rule.
 ",Manual,"dontAllowDisable=$(/usr/bin/osascript -l JavaScript << EOS
 $.NSUserDefaults.alloc.initWithSuiteName('com.apple.MCX')\
 .objectForKey('dontAllowFDEDisable').js
@@ -4610,7 +4608,7 @@ EOS
 
 ","AC-4
 AC-20","03.01.03
-03.01.20",SRG-OS-000095-GPOS-00049,,APPL-14-002007,2.3.3.8 (level 1),"4.1
+03.01.20",SRG-OS-000095-GPOS-00049,,APPL-14-002007,2.3.3.7 (level 1),"4.1
 4.8","AC.L1-3.1.20
 AC.L2-3.1.3",,CCI-000381,medium,
 CCE-92972-9,system_settings_location_services_disable,Disable Location Services,"Location Services _MUST_ be disabled.
@@ -4719,7 +4717,7 @@ EOS
 ","AC-3
 AC-17
 CM-7","03.01.02
-03.04.06",SRG-OS-000080-GPOS-00048,,APPL-14-002100,2.3.3.10 (level 2),"4.1
+03.04.06",SRG-OS-000080-GPOS-00048,,APPL-14-002100,2.3.3.9 (level 2),"4.1
 4.8",AC.L1-3.1.1,,CCI-000213,medium,
 CCE-92978-6,system_settings_password_hints_disable,Disable Password Hints,"Password hints _MUST_ be disabled.
 
@@ -4767,7 +4765,7 @@ CCE-92980-2,system_settings_printer_sharing_disable,Disable Printer Sharing,"Pri
 /usr/bin/lpstat -p | awk '{print $2}'| /usr/bin/xargs -I{} lpadmin -p {} -o printer-is-shared=false
 ----
 ","CM-7
-CM-7(1)",03.04.06,SRG-OS-000095-GPOS-00049,,APPL-14-002240,2.3.3.4 (level 1),"4.1
+CM-7(1)",03.04.06,SRG-OS-000095-GPOS-00049,,APPL-14-002240,2.3.3.3 (level 1),"4.1
 4.8","CM.L2-3.4.6
 CM.L2-3.4.7",,CCI-000381,medium,
 CCE-92981-0,system_settings_rae_disable,Disable Remote Apple Events,"If the system does not require Remote Apple Events, support for Apple Remote Events is non-essential and _MUST_ be disabled.
@@ -4784,7 +4782,7 @@ NOTE: Systemsetup with -setremoteappleevents flag will fail unless you grant Ful
 AC-17
 CM-7","03.01.02
 03.04.06","SRG-OS-000080-GPOS-00048
-SRG-OS-000096-GPOS-00050",,APPL-14-002022,2.3.3.7 (level 1),"4.1
+SRG-OS-000096-GPOS-00050",,APPL-14-002022,2.3.3.6 (level 1),"4.1
 4.8",AC.L1-3.1.1,,"CCI-000213
 CCI-000382",medium,
 CCE-92982-8,system_settings_remote_management_disable,Disable Remote Management,"Remote Management _MUST_ be disabled.
@@ -4797,7 +4795,7 @@ CCE-92982-8,system_settings_remote_management_disable,Disable Remote Management,
 AC-17
 CM-7
 CM-7(1)","03.01.02
-03.04.06",SRG-OS-000095-GPOS-00049,,APPL-14-002250,2.3.3.6 (level 1),"4.1
+03.04.06",SRG-OS-000095-GPOS-00049,,APPL-14-002250,2.3.3.5 (level 1),"4.1
 4.8
 5.4","CM.L2-3.4.6
 CM.L2-3.4.7",,CCI-000381,medium,
@@ -4813,7 +4811,7 @@ NOTE - This will apply to the whole system
 ","AC-3
 AC-17
 CM-7","03.01.02
-03.04.06",SRG-OS-000080-GPOS-00048,,APPL-14-002050,2.3.3.2 (level 1),"4.1
+03.04.06",SRG-OS-000080-GPOS-00048,,APPL-14-002050,2.3.3.1 (level 1),"4.1
 4.8",AC.L1-3.1.1,,CCI-000213,medium,
 CCE-92984-4,system_settings_screensaver_ask_for_password_delay_enforce,Enforce Session Lock After Screen Saver is Started,"A screen saver _MUST_ be enabled and the system _MUST_ be configured to require a password to unlock once the screensaver has been on for a maximum of 5 seconds.
 
@@ -4902,7 +4900,7 @@ CM-7(1)
 CM-7(5)
 SC-7(10)","03.01.20
 03.04.06
-03.04.08",SRG-OS-000095-GPOS-00049,,APPL-14-002020,,"4.1
+03.04.08",SRG-OS-000095-GPOS-00049,,APPL-14-002020,2.5.1 (level 1),"4.1
 4.8","AC.L1-3.1.20
 CM.L2-3.4.6
 CM.L2-3.4.7",,"CCI-000381
@@ -4920,7 +4918,7 @@ EOS
 <false/>
 ----
 
-",,,,,,2.5.2 (level 1),"4.1
+",,,,,,,"4.1
 4.8",,,,,
 CCE-93019-8,system_settings_siri_settings_disable,Disable the System Settings Pane for Siri,"The System Settings pane for Siri _MUST_ be hidden.
 
@@ -4974,7 +4972,7 @@ The system may need to be restarted for the update to take effect.
 ","AC-3
 AC-17
 CM-7","03.01.02
-03.04.06",SRG-OS-000080-GPOS-00048,,APPL-14-002001,2.3.3.3 (level 1),"4.1
+03.04.06",SRG-OS-000080-GPOS-00048,,APPL-14-002001,2.3.3.2 (level 1),"4.1
 4.8
 5.4",AC.L1-3.1.1,,CCI-000213,medium,
 CCE-92990-1,system_settings_software_update_app_update_enforce,Enforce Software Update App Update Updates Automatically,"Software Update _MUST_ be configured to enforce automatic updates of App Updates is enabled.
@@ -5052,7 +5050,7 @@ NOTE: Systemsetup with -setremotelogin flag will fail unless you grant Full Disk
 ","CM-7
 CM-7(1)
 AC-17","03.01.02
-03.04.06",,,,2.3.3.5 (level 1),"4.1
+03.04.06",,,,2.3.3.4 (level 1),"4.1
 4.8","AC.L1-3.1.1
 CM.L2-3.4.6
 CM.L2-3.4.7",,,high,
@@ -5162,15 +5160,7 @@ EOS
 
 ",,,,,,2.3.4.1 (level 2),11.2,,,,,
 CCE-92998-4,system_settings_time_machine_encrypted_configure,Ensure Time Machine Volumes are Encrypted,"Time Machine volumes _MUST_ be encrypted.
-",Manual,"error_count=0
-for tm in $(/usr/bin/tmutil destinationinfo 2>/dev/null| /usr/bin/awk -F': ' '/Name/{print $2}'); do
-  tmMounted=$(/usr/sbin/diskutil info ""${tm}"" 2>/dev/null | /usr/bin/awk '/Mounted/{print $2}')
-  tmEncrypted=$(/usr/sbin/diskutil info ""${tm}"" 2>/dev/null | /usr/bin/awk '/FileVault/{print $2}')
-  if [[ ""$tmMounted"" = ""Yes"" && ""$tmEncrypted"" = ""No"" ]]; then
-      ((error_count++))
-  fi
-done
-echo ""$error_count""
+",Manual,"/usr/bin/sudo /usr/bin/defaults read /Library/Preferences/com.apple.TimeMachine.plist | grep -c NotEncrypted
 ",{'integer': 0},". Go to System Settings -> Time Machine
 . Click *Select Disk*
 . Select existing Backup Disk under *Available Disks*
@@ -5456,7 +5446,7 @@ Apple is committed to the FIPS validation process and historically has always su
 
 link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]
 
-link:https://support.apple.com/en-us/HT201159[]
+link:https://support.apple.com/guide/sccc/welcome/web[]
 ",The control cannot be configured out of compliance.,"The technology supports this requirement and cannot be configured to be out of compliance. The technology inherently meets this requirement using FIPS Validated Cryptographic Modules.
 ",,"The technology inherently meets this requirement. No fix is required.
 ",SC-13,03.13.11,"SRG-OS-000478-GPOS-00223
@@ -5649,7 +5639,7 @@ Apple is committed to the FIPS validation process and historically has always su
 
 link:https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules[]
 
-link:https://support.apple.com/en-us/HT201159[]
+link:https://support.apple.com/guide/sccc/welcome/web[]
 ",The control cannot be configured out of compliance.,"The technology supports this requirement and cannot be configured to be out of compliance. The technology inherently meets this requirement.
 ",,"The technology inherently meets this requirement. No fix is required.
 ",IA-7,,"SRG-OS-000033-GPOS-00014
